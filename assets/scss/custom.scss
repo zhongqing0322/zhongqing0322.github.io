@@ -1,0 +1,38 @@
+/* Personal palette and typography, layered on top of Stack. */
+:root {
+    --body-background: #edf3f2;
+    --accent-color: #176f73;
+    --accent-color-darker: #10575b;
+    --accent-color-text: #fff;
+    --body-text-color: #52656a;
+    --card-background: #fff;
+    --card-text-color-main: #172c31;
+    --card-border-radius: 18px;
+    --base-font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", var(--sys-font-family), sans-serif;
+    --article-font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", var(--sys-font-family), sans-serif;
+
+    &[data-scheme="dark"] {
+        --body-background: #172326;
+        --accent-color: #76c8c8;
+        --accent-color-darker: #a5dada;
+        --accent-color-text: #102124;
+        --body-text-color: #b9caca;
+        --card-background: #223236;
+        --card-text-color-main: #edf6f3;
+    }
+}
+
+.article-list article,
+.widget,
+.main-article {
+    border: 1px solid rgba(74, 120, 122, 0.10);
+}
+
+.site-name a,
+.article-title a {
+    letter-spacing: -0.015em;
+}
+
+.article-content {
+    line-height: 1.85;
+}
