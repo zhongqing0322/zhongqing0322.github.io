@@ -1,0 +1,7 @@
+<dialog class="journal-dialog search-dialog" id="search-dialog" aria-labelledby="quick-search-title" data-index="{{ "search/index.json" | relURL }}">
+    <div class="search-dialog-heading"><span class="dialog-eyebrow" id="quick-search-title">在记录里，找一个答案</span><button class="dialog-close" type="button" aria-label="关闭搜索">×</button></div>
+    <form class="quick-search-form" role="search"><label for="quick-search-input">{{ partial "helper/icon" "search" }}<span class="visually-hidden">搜索文章</span></label><input id="quick-search-input" type="search" placeholder="输入标题或关键词…" autocomplete="off"><kbd>ESC</kbd></form>
+    <p class="quick-search-status" role="status" aria-live="polite">输入关键词，寻找一条记录。</p>
+    <div class="quick-search-results" aria-label="搜索结果"></div>
+    <div class="search-dialog-footer"><span>↑ ↓ 选择 · Enter 打开</span><a href="{{ "search/" | relURL }}">前往搜索页 ↗</a></div>
+</dialog>

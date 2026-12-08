@@ -1,0 +1,9 @@
+{{ define "body-class" }}template-archives{{ end }}
+{{ define "main" }}
+{{ $posts := where .Site.RegularPages "Section" "post" }}
+<header class="page-intro"><p class="eyebrow">THE ARCHIVE</p><h1>时间归档</h1><p>把写过的文字，按时间慢慢收好。共 {{ len $posts }} 篇文章。</p></header>
+<nav class="archive-topics" aria-label="文章分类">{{ range .Site.Taxonomies.categories }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<span>{{ .Count }}</span></a>{{ end }}</nav>
+{{ range $posts.GroupByDate "2006" }}
+<section class="journal-archive-year" id="{{ .Key }}"><div class="archive-year-heading"><h2>{{ .Key }}</h2><span>{{ len .Pages }} 篇记录</span></div>{{ range .Pages }}<article class="entry-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><span>{{ .ReadingTime }} 分钟</span></article>{{ end }}</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,13 @@
+{{ define "body-class" }}template-search{{ end }}
+{{ define "head" }}{{ with .OutputFormats.Get "json" }}<link rel="preload" href="{{ .RelPermalink }}" as="fetch" crossorigin="anonymous">{{ end }}{{ end }}
+{{ define "main" }}
+<header class="page-intro"><p class="eyebrow">FIND A NOTE</p><h1>搜索文章</h1><p>用一个词，找回之前的记录。</p></header>
+<form action="{{ .RelPermalink }}" class="search-form" {{ with .OutputFormats.Get "json" }}data-json="{{ .RelPermalink }}"{{ end }}>
+<p><label for="journal-search">关键词</label><input id="journal-search" name="keyword" placeholder="输入标题、内容或关键词" autocomplete="off"></p>
+<button title="搜索" aria-label="搜索">{{ partial "helper/icon" "search" }}</button>
+</form>
+<div class="search-result hidden"><h3 class="search-result--title section-title"></h3><div class="search-result--list article-list--compact"></div></div>
+<script>window.searchResultTitleTemplate = "{{ T `search.resultTitle` }}";</script>
+{{ $opts := dict "minify" hugo.IsProduction "JSXFactory" "createElement" }}
+{{ $search := resources.Get "ts/search.tsx" | js.Build $opts }}<script src="{{ $search.RelPermalink }}" defer></script>
+{{ end }}

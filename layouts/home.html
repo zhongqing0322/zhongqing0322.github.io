@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ $posts := (where .Site.RegularPages "Section" "post").ByDate.Reverse }}
+{{ $sky := (resources.Get "background/sunset-sky.png").Resize "1920x webp q85" }}
+{{ $avatar := (resources.Get "img/avatar.png").Resize "240x webp q90" }}
+<div class="field-home">
+    <section class="field-cover" aria-labelledby="cover-title">
+        <div class="cover-window" id="sakura-scene">
+            <img class="cover-landscape" src="{{ $sky.RelPermalink }}" width="{{ $sky.Width }}" height="{{ $sky.Height }}" alt="粉色晚霞、路灯与远处的身影">
+            <div class="cover-shade" aria-hidden="true"></div>
+            <div class="scene-halo" aria-hidden="true"></div>
+            <div class="scene-grain" aria-hidden="true"></div>
+            <div class="cover-copy"><p class="cover-kicker"><span class="scene-live" aria-hidden="true"></span> ZHONGQING'S FIELD NOTES</p><h1 id="cover-title"><span>把日常，</span><span>写成自己的风景。</span></h1><p>记下所学，也留下那些不想忘记的瞬间。</p><a class="scene-read" href="#writing">翻开我的记录 <span aria-hidden="true">↗</span></a></div>
+            <div class="cover-aside" aria-hidden="true"><span>日落之后</span><i></i><span>灵感继续</span></div>
+            <span class="cover-caption">写作 / 技术 / 生活</span>
+            <div class="scene-controls"><a class="scene-scroll" href="#writing" aria-label="向下，翻开新一页"><span class="scroll-track" aria-hidden="true"></span><span>向下，翻开新一页</span></a><button class="motion-toggle" type="button" aria-pressed="false"><span class="motion-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="motion-label">暂停动效</span></button></div>
+        </div>
+        <div class="signature-strip">
+            <div class="signature-card"><a class="signature-avatar" href="{{ "about/" | relURL }}" aria-label="认识 zhongqing0322"><img src="{{ $avatar.RelPermalink }}" width="80" height="80" alt="zhongqing0322 的头像"></a><div class="signature-text"><p class="signature-name">zhongqing<span>0322</span><span class="name-period">.</span></p><p>一个慢慢生长的个人博客</p></div><a class="signature-about" href="{{ "about/" | relURL }}" aria-label="关于我">{{ partial "helper/icon" "user" }}</a></div>
+            <nav class="signature-socials" aria-label="社交与订阅"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a><a href="{{ "index.xml" | relURL }}">{{ partial "helper/icon" "rss" }}<span>RSS 订阅</span></a></nav>
+        </div>
+    </section>
+
+    <section class="field-content" id="writing" aria-labelledby="writing-title">
+        <div class="field-section-heading"><div><span class="section-marker" aria-hidden="true"></span><h2 id="writing-title">翻开最近一页</h2><span class="section-subtitle">WORDS, IDEAS & LITTLE THINGS</span></div><a href="{{ "archives/" | relURL }}" class="quiet-link">全部记录 <span>{{ len $posts }}</span></a></div>
+        <div class="field-grid">
+            <div class="field-feed">
+                <nav class="field-topics" aria-label="文章主题"><span aria-current="page">全部</span>{{ range .Site.Taxonomies.categories }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a>{{ end }}</nav>
+                {{ range first 1 $posts }}
+                <article class="notebook-entry"><div class="notebook-margin" aria-hidden="true"><span>{{ .Date.Format "01" }}</span><strong>{{ .Date.Format "02" }}</strong><i></i><small>{{ .Date.Format "2006" }}</small></div><div class="notebook-body"><div class="entry-eyebrow"><span>最新一页</span>{{ range first 1 (.GetTerms "categories") }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p class="entry-deck">{{ .Description | default (.Summary | plainify | truncate 80) }}</p><p class="entry-excerpt">{{ .Plain | truncate 110 }}</p><div class="notebook-bottom"><div><span>{{ .ReadingTime }} 分钟阅读</span>{{ range first 2 (.GetTerms "tags") }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}</div><a href="{{ .RelPermalink }}" class="read-button">翻开这篇</a></div></div><span class="page-fold" aria-hidden="true"></span></article>
+                {{ end }}
+                {{ range after 1 (first 6 $posts) }}<article class="field-entry-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><span>{{ .ReadingTime }} 分钟</span></article>{{ end }}
+                <div class="desk-note"><span class="desk-note-icon" aria-hidden="true">✳</span><div><strong>把想法留在这里</strong><p>技术笔记、生活发现，以及值得回看的每一次尝试。</p></div><a href="{{ "about/" | relURL }}">关于这里</a></div>
+            </div>
+            <aside class="field-index" aria-label="博客索引">
+                <section class="index-card"><div class="small-card-heading"><h3>随意逛逛</h3><span>INDEX</span></div><a class="index-link" href="{{ "archives/" | relURL }}"><span class="index-icon">{{ partial "helper/icon" "archives" }}</span><span><strong>时间归档</strong><small>{{ len $posts }} 篇记录，按时间收好</small></span><span class="index-tail">{{ len $posts }}</span></a><a class="index-link" href="{{ "search/" | relURL }}"><span class="index-icon">{{ partial "helper/icon" "search" }}</span><span><strong>找一条记录</strong><small>从一个关键词开始</small></span><span class="index-tail">⌕</span></a><a class="index-link" href="https://github.com/zhongqing0322" target="_blank" rel="noopener"><span class="index-icon">{{ partial "helper/icon" "brand-github" }}</span><span><strong>代码与尝试</strong><small>在 GitHub 上继续探索</small></span><span class="external-mark" aria-hidden="true">＋</span></a></section>
+                <section class="subscribe-card"><div class="subscribe-decoration" aria-hidden="true">{{ partial "helper/icon" "rss" }}</div><span class="card-overline">STAY IN THE LOOP</span><h3>下次更新，再见。</h3><p>让新文章来到你的阅读器。</p><a href="{{ "index.xml" | relURL }}">订阅 RSS</a></section>
+            </aside>
+        </div>
+    </section>
+
+    <section class="colophon-strip" aria-label="博客制作说明"><div><span class="colophon-symbol" aria-hidden="true">{ }</span><div><h2>这间小站的工具箱</h2><p>用文字积累，用代码搭建。</p></div></div><nav aria-label="建站工具"><a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo <small>生成页面</small></a><a href="https://www.markdownguide.org/" target="_blank" rel="noopener">Markdown <small>写下想法</small></a><a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages <small>发布记录</small></a></nav></section>
+</div>
+<dialog class="journal-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-title"><button class="dialog-close" type="button" aria-label="关闭个人介绍">×</button><img src="{{ $avatar.RelPermalink }}" width="88" height="88" alt=""><p class="dialog-eyebrow">BEHIND THE NOTES</p><h2 id="profile-title">你好，我是<br>zhongqing<span>0322.</span></h2><p>这里收集技术笔记、生活发现，<br>还有那些不想忘记的瞬间。</p><a class="profile-more" href="{{ "about/" | relURL }}">多认识我一点 <span aria-hidden="true">↗</span></a><a class="profile-github" href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }} GitHub</a></dialog>
+{{ end }}

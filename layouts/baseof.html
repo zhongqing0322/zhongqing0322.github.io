@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}" dir="ltr">
+<head>
+    <script>
+        // Prepare an internal return before the browser captures the new page.
+        (() => {
+            try {
+                const source = new URL(sessionStorage.getItem('journal-page-source') || document.referrer || location.href, location.href);
+                if (source.origin === location.origin && source.pathname !== location.pathname) document.documentElement.classList.add('scene-entered');
+            } catch {}
+        })();
+    </script>
+    {{ partial "head/head.html" . }}
+    {{ block "head" . }}{{ end }}
+</head>
+<body class="journal-site {{ if .IsHome }}journal-home{{ else }}journal-inner{{ end }} {{ block `body-class` . }}{{ end }}">
+    {{ partial "head/colorScheme" . }}
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    {{ partial "journal/header.html" . }}
+    <div class="journal-page-surface">
+        <main id="main-content" class="main journal-main" tabindex="-1">
+            {{ block "main" . }}{{ end }}
+        </main>
+    </div>
+    {{ partial "journal/footer.html" . }}
+    {{ partial "journal/search-dialog.html" . }}
+    {{ partial "footer/include.html" . }}
+</body>
+</html>
