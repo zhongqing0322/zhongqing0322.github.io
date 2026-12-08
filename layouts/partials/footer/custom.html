@@ -1,0 +1,6 @@
+{{- $background := resources.Get "background/sunset-sky.png" -}}
+{{- $background = $background.Resize "2560x webp q82" -}}
+{{- $sakura := resources.Get "background/sakura.js" | minify | fingerprint -}}
+<style>:root { --site-background-image: url("{{ $background.RelPermalink }}"); }</style>
+<canvas id="sakura-canvas" aria-hidden="true"></canvas>
+<script src="{{ $sakura.RelPermalink }}" defer></script>
