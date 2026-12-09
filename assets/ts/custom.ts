@@ -242,6 +242,11 @@ if (searchDialog) {
         if (links.length) window.location.assign(links[Math.max(0, selected)].href);
     });
     searchDialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeDialog(searchDialog);
+            return;
+        }
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
             if (event.key === 'ArrowUp' && selected <= 0) { select(-1); input.focus(); }
