@@ -12,13 +12,18 @@
                 <p class="cover-kicker"><span class="scene-live" aria-hidden="true"></span> TWILIGHT GALLERY · 个人志</p>
                 <span class="cover-edition">VOL. 02 — {{ now.Format "2006" }}</span>
             </div>
+            <div class="cover-identity">
+                <a class="signature-avatar" href="{{ "about/" | relURL }}" aria-label="认识 zhongqing0322"><img src="{{ $avatar.RelPermalink }}" width="80" height="80" alt="zhongqing0322 的头像"></a>
+                <div class="signature-text"><p class="signature-name">zhongqing<span>0322</span><span class="name-period">.</span></p><p>一个慢慢生长的个人博客 · {{ len $posts }} 篇记录</p></div>
+                <a class="signature-about" href="{{ "about/" | relURL }}" aria-label="关于我">{{ partial "helper/icon" "user" }}</a>
+            </div>
             <h1 id="cover-title"><span>把日常，</span><span>写成自己的<em>风景。</em></span></h1>
             <p class="cover-description">记下所学，也留下那些不想忘记的瞬间。<br>在匆忙的世界里，保留一点认真感受的时间。</p>
             <div class="hero-actions">
                 <a class="scene-read" href="#writing"><span>开始阅读</span><span class="scene-read-arrow" aria-hidden="true">↗</span></a>
                 <a class="hero-quiet" href="{{ "about/" | relURL }}">关于我 <span aria-hidden="true">→</span></a>
             </div>
-            <div class="cover-footnote"><span>写作</span><i></i><span>技术</span><i></i><span>生活</span><em>{{ len $posts }} 篇记录</em></div>
+            <div class="cover-footnote"><span>写作</span><i></i><span>技术</span><i></i><span>生活</span><nav class="signature-socials" aria-label="社交与订阅"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a><a href="{{ "index.xml" | relURL }}">{{ partial "helper/icon" "rss" }}<span>RSS 订阅</span></a></nav></div>
         </div>
         <div class="hero-art">
             <div class="art-stack" aria-hidden="true"></div>
@@ -40,16 +45,6 @@
             </div>
         </div>
     </section>
-
-    <div class="signature-strip">
-        <div class="signature-card">
-            <a class="signature-avatar" href="{{ "about/" | relURL }}" aria-label="认识 zhongqing0322"><img src="{{ $avatar.RelPermalink }}" width="80" height="80" alt="zhongqing0322 的头像"></a>
-            <div class="signature-text"><p class="signature-name">zhongqing<span>0322</span><span class="name-period">.</span></p><p>一个慢慢生长的个人博客</p></div>
-            <span class="signature-count">{{ len $posts }} 篇记录</span>
-            <a class="signature-about" href="{{ "about/" | relURL }}" aria-label="关于我">{{ partial "helper/icon" "user" }}</a>
-        </div>
-        <nav class="signature-socials" aria-label="社交与订阅"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a><a href="{{ "index.xml" | relURL }}">{{ partial "helper/icon" "rss" }}<span>RSS 订阅</span></a></nav>
-    </div>
 
     <div class="twilight-marquee" aria-hidden="true">
         <div class="marquee-track">
