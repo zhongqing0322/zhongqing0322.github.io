@@ -1,43 +1,62 @@
 {{ define "main" }}
 {{ $posts := (where .Site.RegularPages "Section" "post").ByDate.Reverse }}
-{{ $sky := (resources.Get "background/sunset-sky.png").Resize "1920x webp q85" }}
+{{ $sky := (resources.Get "background/sunset-sky.png").Resize "1200x webp q85" }}
+{{ $skyThumb := (resources.Get "background/sunset-sky.png").Fill "640x200 webp q80" }}
 {{ $avatar := (resources.Get "img/avatar.png").Resize "240x webp q90" }}
 <div class="field-home">
-    <section class="field-cover" aria-labelledby="cover-title">
-        <div class="cover-window" id="sakura-scene">
-            <div class="cover-copy">
-                <div class="cover-topline">
-                    <p class="cover-kicker"><span class="scene-live" aria-hidden="true"></span> ZHONGQING'S FIELD NOTES</p>
-                    <span class="cover-edition">VOL. 01</span>
-                </div>
-                <h1 id="cover-title"><span>把日常，</span><span>写成自己的<em>风景。</em></span></h1>
-                <p class="cover-description">记下所学，也留下那些不想忘记的瞬间。<br>在匆忙的世界里，保留一点认真感受的时间。</p>
+    <section class="cover-window" aria-labelledby="cover-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <span class="hero-watermark" aria-hidden="true">暮</span>
+        <div class="cover-copy">
+            <div class="cover-topline">
+                <p class="cover-kicker"><span class="scene-live" aria-hidden="true"></span> TWILIGHT GALLERY · 个人志</p>
+                <span class="cover-edition">VOL. 02 — {{ now.Format "2006" }}</span>
+            </div>
+            <h1 id="cover-title"><span>把日常，</span><span>写成自己的<em>风景。</em></span></h1>
+            <p class="cover-description">记下所学，也留下那些不想忘记的瞬间。<br>在匆忙的世界里，保留一点认真感受的时间。</p>
+            <div class="hero-actions">
                 <a class="scene-read" href="#writing"><span>开始阅读</span><span class="scene-read-arrow" aria-hidden="true">↗</span></a>
-                <div class="cover-footnote" aria-hidden="true"><span>写作</span><i></i><span>技术</span><i></i><span>生活</span></div>
+                <a class="hero-quiet" href="{{ "about/" | relURL }}">关于我 <span aria-hidden="true">→</span></a>
             </div>
-            <div class="cover-visual">
-                <img class="cover-landscape" src="{{ $sky.RelPermalink }}" width="{{ $sky.Width }}" height="{{ $sky.Height }}" alt="粉色晚霞、路灯与远处的身影">
-                <div class="cover-shade" aria-hidden="true"></div>
-                <div class="scene-halo" aria-hidden="true"></div>
-                <div class="scene-grain" aria-hidden="true"></div>
-                <div class="cover-aside" aria-hidden="true"><span>日落之后</span><i></i><span>灵感继续</span></div>
-                <span class="cover-caption">SLOW DOWN, WRITE IT DOWN.</span>
-                <div class="scene-controls">
-                    <a class="scene-scroll" href="#writing" aria-label="向下，翻开新一页"><span class="scroll-track" aria-hidden="true"></span><span>向下翻阅</span></a>
-                    <button class="motion-toggle" type="button" aria-pressed="false"><span class="motion-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="motion-label">暂停动效</span></button>
-                </div>
-            </div>
+            <div class="cover-footnote"><span>写作</span><i></i><span>技术</span><i></i><span>生活</span><em>{{ len $posts }} 篇记录</em></div>
         </div>
-        <div class="signature-strip">
-            <div class="signature-card">
-                <a class="signature-avatar" href="{{ "about/" | relURL }}" aria-label="认识 zhongqing0322"><img src="{{ $avatar.RelPermalink }}" width="80" height="80" alt="zhongqing0322 的头像"></a>
-                <div class="signature-text"><p class="signature-name">zhongqing<span>0322</span><span class="name-period">.</span></p><p>一个慢慢生长的个人博客</p></div>
-                <span class="signature-count">{{ len $posts }} 篇记录</span>
-                <a class="signature-about" href="{{ "about/" | relURL }}" aria-label="关于我">{{ partial "helper/icon" "user" }}</a>
+        <div class="hero-art">
+            <div class="art-stack" aria-hidden="true"></div>
+            <figure class="art-frame">
+                <span class="art-tape" aria-hidden="true"></span>
+                <div class="cover-visual" id="sakura-scene">
+                    <img class="cover-landscape" src="{{ $sky.RelPermalink }}" width="{{ $sky.Width }}" height="{{ $sky.Height }}" alt="粉色晚霞、路灯与远处的身影">
+                    <div class="cover-shade" aria-hidden="true"></div>
+                    <div class="scene-halo" aria-hidden="true"></div>
+                    <div class="scene-grain" aria-hidden="true"></div>
+                    <span class="cover-caption">SUNSET № 01</span>
+                </div>
+                <figcaption class="art-caption"><span>日落之后，灵感继续。</span><span>18:47 · 晴</span></figcaption>
+            </figure>
+            <span class="art-side" aria-hidden="true">把值得留下的，慢慢写下来</span>
+            <div class="scene-controls">
+                <a class="scene-scroll" href="#writing" aria-label="向下，翻开新一页"><span class="scroll-track" aria-hidden="true"></span><span>向下翻阅</span></a>
+                <button class="motion-toggle" type="button" aria-pressed="false"><span class="motion-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="motion-label">暂停动效</span></button>
             </div>
-            <nav class="signature-socials" aria-label="社交与订阅"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a><a href="{{ "index.xml" | relURL }}">{{ partial "helper/icon" "rss" }}<span>RSS 订阅</span></a></nav>
         </div>
     </section>
+
+    <div class="signature-strip">
+        <div class="signature-card">
+            <a class="signature-avatar" href="{{ "about/" | relURL }}" aria-label="认识 zhongqing0322"><img src="{{ $avatar.RelPermalink }}" width="80" height="80" alt="zhongqing0322 的头像"></a>
+            <div class="signature-text"><p class="signature-name">zhongqing<span>0322</span><span class="name-period">.</span></p><p>一个慢慢生长的个人博客</p></div>
+            <span class="signature-count">{{ len $posts }} 篇记录</span>
+            <a class="signature-about" href="{{ "about/" | relURL }}" aria-label="关于我">{{ partial "helper/icon" "user" }}</a>
+        </div>
+        <nav class="signature-socials" aria-label="社交与订阅"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a><a href="{{ "index.xml" | relURL }}">{{ partial "helper/icon" "rss" }}<span>RSS 订阅</span></a></nav>
+    </div>
+
+    <div class="twilight-marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>把值得留下的，慢慢写下来 <i>✳</i> SLOW DOWN, WRITE IT DOWN <i>✳</i> 写作 · 技术 · 生活 <i>✳</i> 日落之后，灵感继续 <i>✳</i>&nbsp;</span>
+            <span>把值得留下的，慢慢写下来 <i>✳</i> SLOW DOWN, WRITE IT DOWN <i>✳</i> 写作 · 技术 · 生活 <i>✳</i> 日落之后，灵感继续 <i>✳</i>&nbsp;</span>
+        </div>
+    </div>
 
     <section class="field-content" id="writing" aria-labelledby="writing-title">
         <div class="field-section-heading">
@@ -65,7 +84,7 @@
             </div>
             <aside class="field-index" aria-label="博客索引">
                 <section class="index-card"><div class="small-card-heading"><h3>站点索引</h3><span>EXPLORE</span></div><a class="index-link" href="{{ "archives/" | relURL }}"><span class="index-icon">{{ partial "helper/icon" "archives" }}</span><span><strong>时间归档</strong><small>{{ len $posts }} 篇记录，按时间收好</small></span><span class="index-tail">{{ len $posts }}</span></a><a class="index-link" href="{{ "search/" | relURL }}"><span class="index-icon">{{ partial "helper/icon" "search" }}</span><span><strong>找一条记录</strong><small>从一个关键词开始</small></span><span class="index-tail">⌕</span></a><a class="index-link" href="https://github.com/zhongqing0322" target="_blank" rel="noopener"><span class="index-icon">{{ partial "helper/icon" "brand-github" }}</span><span><strong>代码与尝试</strong><small>在 GitHub 上继续探索</small></span><span class="external-mark" aria-hidden="true">↗</span></a></section>
-                <section class="subscribe-card"><div class="subscribe-decoration" aria-hidden="true">{{ partial "helper/icon" "rss" }}</div><span class="card-overline">A LETTER FROM HERE</span><h3>下次更新，再见。</h3><p>不频繁打扰，只把新写的文字<br>送到你的阅读器。</p><a href="{{ "index.xml" | relURL }}"><span>订阅 RSS</span><span aria-hidden="true">↗</span></a></section>
+                <section class="subscribe-card"><img class="subscribe-sky" src="{{ $skyThumb.RelPermalink }}" width="640" height="200" alt="" aria-hidden="true"><div class="subscribe-body"><span class="card-overline">A LETTER FROM HERE</span><h3>下次更新，再见。</h3><p>不频繁打扰，只把新写的文字<br>送到你的阅读器。</p><a href="{{ "index.xml" | relURL }}"><span>订阅 RSS</span><span aria-hidden="true">↗</span></a></div></section>
             </aside>
         </div>
     </section>
