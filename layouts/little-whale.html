@@ -11,73 +11,99 @@
 
 {{ define "main" }}
 {{ $logo := .Resources.GetMatch "whale.webp" }}
-{{ $hero := .Resources.GetMatch "player.webp" }}
 {{ $article := site.GetPage "/post/little-whale-player" }}
-<div class="whale">
-    <section class="whale-hero" aria-labelledby="whale-title">
-        <div class="whale-hero-inner">
-            <div class="whale-intro">
-                <div class="whale-identity">
-                    <img src="{{ $logo.RelPermalink }}" width="52" height="52" alt="">
-                    <span>Little Whale Player</span>
-                </div>
-                <h1 id="whale-title">三个来源，<br><em>一个播放器。</em></h1>
-                <p>在同一个桌面播放器里，听本地曲库、网易云音乐和 QQ 音乐。</p>
-                <div class="whale-actions">
-                    <a class="whale-button whale-primary" href="{{ .Params.installer }}"><span aria-hidden="true">↓</span> 下载 Windows 版</a>
-                    <a class="whale-button whale-secondary" href="{{ .Params.github }}">查看源码 <span aria-hidden="true">↗</span></a>
-                </div>
-                <small>v{{ .Params.version }} · Windows x64</small>
-            </div>
-            <figure class="whale-window whale-hero-window">
-                <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="小鲸鱼播放器的播放详情，左侧是歌曲封面和控制，右侧是同步歌词" fetchpriority="high">
-            </figure>
-        </div>
-    </section>
-
-    <section class="whale-features whale-shell" id="features" aria-labelledby="whale-features-title">
-        <h2 id="whale-features-title">看看播放器里有什么</h2>
-        {{ $features := slice
-            (dict "id" "play" "label" "多来源播放" "image" "player.webp" "alt" "播放详情中的封面、进度条和同步歌词" "copy" "本地、网易云音乐与 QQ 音乐共用播放队列和歌词视图。")
-            (dict "id" "library" "label" "本地曲库与歌词" "image" "library.webp" "alt" "小鲸鱼播放器的本地曲库、歌单与歌曲列表" "copy" "扫描文件夹或批量导入单曲，自动匹配同目录、同名的 LRC 歌词。")
-            (dict "id" "stats" "label" "听歌统计" "image" "stats.webp" "alt" "统计页中的听歌时长、来源分布和收听趋势" "copy" "按时间和来源查看收听时长，用趋势图回看听歌记录。")
-        }}
-        <div data-whale-previews>
-            <div class="whale-switch" data-whale-tabs hidden>
-                {{ range $features }}<button type="button" id="whale-tab-{{ .id }}" data-whale-tab aria-controls="whale-panel-{{ .id }}">{{ .label }}</button>{{ end }}
-            </div>
-            {{ range $features }}
-            {{ $picture := $.Resources.GetMatch .image }}
-            <section class="whale-preview" id="whale-panel-{{ .id }}" data-whale-panel>
-                <h3 class="whale-preview-title">{{ .label }}</h3>
-                <figure class="whale-window">
-                    <img src="{{ $picture.RelPermalink }}" width="{{ $picture.Width }}" height="{{ $picture.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
-                </figure>
-                <p>{{ .copy }}</p>
-            </section>
-            {{ end }}
-        </div>
-        <p class="whale-demo-note">界面截图使用示例曲库与统计数据。</p>
-    </section>
-
-    <section class="whale-download whale-shell" id="download" aria-labelledby="whale-download-title">
-        <div>
-            <h2 id="whale-download-title">下载 Little Whale Player</h2>
-            <p>v{{ .Params.version }} · Windows x64</p>
-        </div>
-        <div class="whale-download-options">
-            <a class="whale-button whale-primary" href="{{ .Params.installer }}"><span aria-hidden="true">↓</span> 下载安装包（EXE）</a>
-            <a class="whale-button whale-outline" href="{{ .Params.archive }}">下载 ZIP</a>
-        </div>
-        <p class="whale-download-note">安装程序未做 Windows 数字签名。ZIP 内附许可证和第三方声明。</p>
-    </section>
-
-    <div class="whale-credits whale-shell">
-        <p>基于 <a href="https://github.com/nya-owo/cloudy">Cloudy</a> 开发，使用 Go 和 MyGo，采用 AGPL-3.0。</p>
-        <nav aria-label="项目链接">
-            <a href="{{ .Params.release }}">发布记录 ↗</a>
-            {{ with $article }}<a href="{{ .RelPermalink }}">发布文章 ↗</a>{{ end }}
-        </nav>
-    </div>
+{{ $cover1 := .Resources.GetMatch "demo-cover-1.webp" }}
+{{ $cover2 := .Resources.GetMatch "demo-cover-2.webp" }}
+{{ $cover3 := .Resources.GetMatch "demo-cover-3.webp" }}
+{{ $cover4 := .Resources.GetMatch "demo-cover-4.webp" }}
+{{ $cover5 := .Resources.GetMatch "demo-cover-5.webp" }}
+{{ $cover6 := .Resources.GetMatch "demo-cover-6.webp" }}
+<article class="product" aria-labelledby="title">
+<span class="work-tag">作品</span>
+<div class="heading"><img src="{{ $logo.RelPermalink }}" alt=""><h1 id="title">Little Whale Player</h1></div>
+<p class="deck">在同一个桌面播放器里，听本地曲库、网易云音乐和 QQ 音乐。</p>
+<div class="actions">
+<a class="download" href="{{ .Params.installer }}"><span aria-hidden="true">↓</span> 下载 Windows 版</a>
+<a href="{{ .Params.github }}">查看源码 ↗</a>
+<span class="version">v{{ .Params.version }} · Windows x64</span>
 </div>
+<section class="demo" aria-labelledby="demo-title">
+  <div class="demo-head">
+    <h2 id="demo-title">客户端演示</h2>
+    <div><button id="pause" type="button">暂停演示</button><button id="restart" type="button">重新开始</button></div>
+  </div>
+  <figure class="demo-figure">
+    <div class="demo-stage" id="demo-stage" data-cover1="{{ $cover1.RelPermalink }}" data-cover2="{{ $cover2.RelPermalink }}" data-cover3="{{ $cover3.RelPermalink }}" data-cover4="{{ $cover4.RelPermalink }}" data-cover5="{{ $cover5.RelPermalink }}" data-cover6="{{ $cover6.RelPermalink }}">
+      <div class="screen detail" data-scene="now" aria-label="播放与歌词">
+        <div class="detail-nav"><b>歌词</b><span>律动</span><span>选歌</span><span class="detail-collapse">⌄</span><span class="detail-gear">⚙</span></div>
+        <div class="detail-content">
+          <div class="track-controls">
+            <img class="album-large" src="{{ $cover1.RelPermalink }}" alt="" width="220" height="220">
+            <strong>潮汐来信</strong>
+            <small>Little Whale Studio — 沿海手记</small>
+            <div class="dot-menu">···</div>
+            <div class="seek"><span id="seek-fill"></span></div>
+            <div class="seek-time"><span id="play-time">0:08</span><span id="remain">−3:20</span></div>
+            <div class="transport" aria-hidden="true"><span>≡↓</span><span>◀◀</span><strong id="play-symbol">▶</strong><span>▶▶</span></div>
+            <div class="volume"><span>◖))</span><i></i></div>
+          </div>
+          <div class="lyric-window"><div class="lyric-lines" id="lyric-lines">
+            <p>风从海的另一侧吹来</p><p>月光停在潮汐之间</p><p>把今天写进海的来信</p><p>在下一次涨潮前回信</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="screen desktop" data-scene="desktop" aria-label="本地曲库和听歌统计" aria-hidden="true">
+        <div class="mini-chrome">
+          <div class="app-brand"><img src="{{ $logo.RelPermalink }}" width="27" height="27" alt=""><span><strong>小鲸鱼</strong><small>播放器</small></span></div>
+          <div class="app-search">⌕　搜索歌曲、歌手、播客</div>
+          <div class="app-window-actions" aria-hidden="true">⚙　−　□　×</div>
+        </div>
+        <aside class="sidebar" aria-label="示例播放器侧栏">
+          <div class="side-link selected" id="side-local"><span>◉</span> 本地音乐</div>
+          <div class="side-link"><span>♡</span> 我喜欢的音乐</div>
+          <div class="side-link"><span>◷</span> 最近播放</div>
+          <div class="side-group"><span>本地歌单</span><span>⌄　＋</span></div>
+          <div class="side-link" id="side-playlist"><img src="{{ $cover1.RelPermalink }}" width="18" height="18" alt=""> 沿海手记</div>
+          <div class="side-link"><img src="{{ $cover2.RelPermalink }}" width="18" height="18" alt=""> 午夜电台</div>
+          <div class="side-link" id="side-stats"><span>▥</span> 统计</div>
+        </aside>
+        <div class="app-main">
+          <section class="app-library" id="app-library">
+            <div class="library-head">
+              <img src="{{ $cover1.RelPermalink }}" width="146" height="146" alt="">
+              <div><small>本地</small><h3 id="library-title">本地音乐</h3><p id="library-subtitle">7 首歌曲</p>
+              <div class="library-actions"><b>▶ 播放</b><span>⇄</span><span>＋</span><span>···</span></div></div>
+            </div>
+            <div class="library-toolbar"><span id="library-summary">共 7 首 · 29 分钟</span><span>⌕　在列表内搜索　　默认排序 ⌄</span></div>
+            <div class="song-list" id="song-list"></div>
+          </section>
+          <section class="app-stats" id="app-stats" hidden>
+            <h3>听歌统计</h3>
+            <div class="stats-filters">
+              <div class="segments"><span>近 7 天</span><span>近 30 天</span><b>全部时间</b></div>
+              <div class="segments sources"><b id="stats-all">全部来源</b><span>本地</span><span>网易云</span><span id="stats-qq">QQ 音乐</span></div>
+            </div>
+            <div class="stats-summary"><div><small>收听时长</small><strong id="total">19小时47分</strong><small id="days">7 个收听日 · 3 首歌曲</small></div>
+            <div class="legend"><span class="local">本地 <i></i></span><span class="netease">网易云 <i></i></span><span class="qq">QQ 音乐 <i></i></span></div></div>
+            <div class="chart-panel"><div class="chart-title"><strong>收听趋势</strong><b>柱状图</b></div>
+              <div class="chart-area"><div class="chart-y"><span>4小时30分</span><span>3小时00分</span><span>1小时30分</span><span>0 秒</span></div><div class="chart-bars" id="chart-bars"></div></div>
+            </div>
+          </section>
+        </div>
+        <div class="mini-player"><img src="{{ $cover1.RelPermalink }}" width="36" height="36" alt=""><span><strong>潮汐来信</strong><small>Little Whale Studio</small></span><span class="mini-transport">◀◀　▶　▶▶<i></i></span><span>☷　◖))</span></div>
+      </div>
+      <span class="guide" id="guide" aria-hidden="true" hidden><span>➤</span><i></i></span>
+    </div>
+    <div class="demo-progress" aria-hidden="true"><span id="demo-progress"></span></div>
+    <figcaption><strong id="caption-title">播放与歌词</strong><span id="caption-text">播放进度前进，歌词同步高亮。</span></figcaption>
+  </figure>
+  <p class="preview-note">按小鲸鱼播放器 {{ .Params.version }} 的实际界面制作，演示使用示例资料。</p>
+</section>
+<footer class="product-foot">
+<p>基于 <a href="https://github.com/nya-owo/cloudy">Cloudy</a> 开发 · AGPL-3.0</p>
+<nav aria-label="项目资料"><a href="{{ .Params.archive }}">下载 ZIP</a><a href="{{ .Params.release }}">发布记录 ↗</a>{{ with $article }}<a href="{{ .RelPermalink }}">发布文章 ↗</a>{{ end }}</nav>
+</footer>
+<p class="download-note">安装程序未做 Windows 数字签名。ZIP 内附许可证和第三方声明。</p>
+</article>
 {{ end }}
