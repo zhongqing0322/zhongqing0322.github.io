@@ -1,36 +1,22 @@
-# zhongqing0322 的博客
+# 星野可乐的博客
 
-使用 [Hugo](https://gohugo.io/) 与 [Stack](https://github.com/CaiJimmy/hugo-theme-stack) 构建，发布到 GitHub Pages。
+这里收着我的技术笔记、日常随笔，还有一些自己动手做的小作品。
 
-## 本地预览
+[打开博客](https://zhongqing0322.github.io/) · [看文章](https://zhongqing0322.github.io/articles/) · [看作品](https://zhongqing0322.github.io/projects/)
 
-安装 Hugo Extended 和 Go，然后在仓库根目录运行：
+目前的作品里有我做的 [小鲸鱼播放器](https://zhongqing0322.github.io/projects/little-whale-player/)，一个用来听音乐的 Windows 桌面播放器。
+
+<details>
+<summary>本地预览和写文章</summary>
+
+安装 Hugo Extended、Go 和 Dart Sass，在仓库根目录运行：
 
 ```sh
 hugo server -D
 ```
 
-打开 `http://localhost:1313/`。正式构建运行 `hugo --gc --minify`，输出在 `public/`，不需要提交该目录。
+打开 `http://localhost:1313/`。文章放在 `content/post/<slug>/index.md`，图片可以放在同一目录。推送到 `main` 后，GitHub Actions 会自动部署博客。
 
-## 写文章
+本博客使用 [Hugo](https://gohugo.io/) 和 [Stack](https://github.com/CaiJimmy/hugo-theme-stack)。主题及依赖沿用各自的许可证。
 
-新建 `content/post/<slug>/index.md`。例如：
-
-```yaml
----
-title: "文章标题"
-date: 2026-12-08
-description: "一句简介"
-categories: ["随笔"]
-tags: ["记录"]
-draft: false
----
-```
-
-正文写在 front matter 下方，图片可放在文章目录中并用相对路径引用。站名、简介和侧栏配置在 `config/_default/`，颜色与细节在 `assets/scss/custom.scss`。
-
-## 发布
-
-将仓库推送到 GitHub，进入 **Settings → Pages**，将 **Build and deployment → Source** 设为 **GitHub Actions**。每次推送到 `main`，`.github/workflows/deploy.yml` 会自动构建和发布。默认网址为 <https://zhongqing0322.github.io/>。
-
-Stack 主题遵循 GPL-3.0-only 许可；本仓库保留其主题署名，详见主题仓库。
+</details>
