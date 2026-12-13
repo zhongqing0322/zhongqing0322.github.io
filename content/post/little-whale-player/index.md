@@ -15,6 +15,8 @@ tags:
 
 也可以下载包含安装程序和许可证的 [ZIP 压缩包](https://github.com/zhongqing0322/little-whale-player/releases/download/v2.0.15/Little-Whale-Player-2.0.15-Windows-x64.zip)。安装程序目前未做 Windows 数字签名。 [查看 v2.0.15 发布说明](https://github.com/zhongqing0322/little-whale-player/releases/tag/v2.0.15)
 
+[前往 Little Whale Player 产品页，查看播放器预览](/projects/little-whale-player/)
+
 ## 为什么做这个播放器
 
 我想把本地收藏、网易云音乐和 QQ 音乐放到一个播放队列里，找歌、切歌和查看歌词时都用同一套操作。小鲸鱼播放器的 2.0 版从 Cloudy 的源码出发，沿用它的 Go 和 MyGo 自绘界面，再逐步加入 QQ 音乐接入、本地曲库管理和按来源查看的听歌统计。

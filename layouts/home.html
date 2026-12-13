@@ -78,6 +78,16 @@
                 <div class="desk-note"><span class="desk-note-icon" aria-hidden="true">✳</span><div><strong>把想法留在这里</strong><p>技术笔记、生活发现，以及值得回看的每一次尝试。</p></div><a href="{{ "about/" | relURL }}">关于这里 <span aria-hidden="true">↗</span></a></div>
             </div>
             <aside class="field-index" aria-label="博客索引">
+                {{ with site.GetPage "/projects/little-whale-player" }}
+                <section class="index-card">
+                    <div class="small-card-heading"><h3>作品</h3></div>
+                    <a class="index-link" href="{{ .RelPermalink }}">
+                        {{ with .Resources.GetMatch "whale.webp" }}<img class="index-icon" src="{{ .RelPermalink }}" width="38" height="38" alt="">{{ end }}
+                        <span><strong>Little Whale Player</strong><small>功能预览与 Windows 下载</small></span>
+                        <span class="index-tail" aria-hidden="true">↗</span>
+                    </a>
+                </section>
+                {{ end }}
                 <section class="index-card"><div class="small-card-heading"><h3>站点索引</h3><span>EXPLORE</span></div><a class="index-link" href="{{ "archives/" | relURL }}"><span class="index-icon">{{ partial "helper/icon" "archives" }}</span><span><strong>时间归档</strong><small>{{ len $posts }} 篇记录，按时间收好</small></span><span class="index-tail">{{ len $posts }}</span></a><a class="index-link" href="{{ "search/" | relURL }}"><span class="index-icon">{{ partial "helper/icon" "search" }}</span><span><strong>找一条记录</strong><small>从一个关键词开始</small></span><span class="index-tail">⌕</span></a><a class="index-link" href="https://github.com/zhongqing0322" target="_blank" rel="noopener"><span class="index-icon">{{ partial "helper/icon" "brand-github" }}</span><span><strong>代码与尝试</strong><small>在 GitHub 上继续探索</small></span><span class="external-mark" aria-hidden="true">↗</span></a></section>
                 <section class="subscribe-card"><img class="subscribe-sky" src="{{ $skyThumb.RelPermalink }}" width="640" height="200" alt="" aria-hidden="true"><div class="subscribe-body"><span class="card-overline">A LETTER FROM HERE</span><h3>下次更新，再见。</h3><p>不频繁打扰，只把新写的文字<br>送到你的阅读器。</p><a href="{{ "index.xml" | relURL }}"><span>订阅 RSS</span><span aria-hidden="true">↗</span></a></div></section>
             </aside>

@@ -1,0 +1,83 @@
+{{ define "body-class" }}whale-product-page{{ end }}
+
+{{ define "head" }}
+    {{ with resources.Get "product/little-whale.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+    {{ with resources.Get "product/little-whale.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
+{{ end }}
+
+{{ define "main" }}
+{{ $logo := .Resources.GetMatch "whale.webp" }}
+{{ $hero := .Resources.GetMatch "player.webp" }}
+{{ $article := site.GetPage "/post/little-whale-player" }}
+<div class="whale">
+    <section class="whale-hero" aria-labelledby="whale-title">
+        <div class="whale-hero-inner">
+            <div class="whale-intro">
+                <div class="whale-identity">
+                    <img src="{{ $logo.RelPermalink }}" width="52" height="52" alt="">
+                    <span>Little Whale Player</span>
+                </div>
+                <h1 id="whale-title">三个来源，<br><em>一个播放器。</em></h1>
+                <p>在同一个桌面播放器里，听本地曲库、网易云音乐和 QQ 音乐。</p>
+                <div class="whale-actions">
+                    <a class="whale-button whale-primary" href="{{ .Params.installer }}"><span aria-hidden="true">↓</span> 下载 Windows 版</a>
+                    <a class="whale-button whale-secondary" href="{{ .Params.github }}">查看源码 <span aria-hidden="true">↗</span></a>
+                </div>
+                <small>v{{ .Params.version }} · Windows x64</small>
+            </div>
+            <figure class="whale-window whale-hero-window">
+                <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="小鲸鱼播放器的播放详情，左侧是歌曲封面和控制，右侧是同步歌词" fetchpriority="high">
+            </figure>
+        </div>
+    </section>
+
+    <section class="whale-features whale-shell" id="features" aria-labelledby="whale-features-title">
+        <h2 id="whale-features-title">看看播放器里有什么</h2>
+        {{ $features := slice
+            (dict "id" "play" "label" "多来源播放" "image" "player.webp" "alt" "播放详情中的封面、进度条和同步歌词" "copy" "本地、网易云音乐与 QQ 音乐共用播放队列和歌词视图。")
+            (dict "id" "library" "label" "本地曲库与歌词" "image" "library.webp" "alt" "小鲸鱼播放器的本地曲库、歌单与歌曲列表" "copy" "扫描文件夹或批量导入单曲，自动匹配同目录、同名的 LRC 歌词。")
+            (dict "id" "stats" "label" "听歌统计" "image" "stats.webp" "alt" "统计页中的听歌时长、来源分布和收听趋势" "copy" "按时间和来源查看收听时长，用趋势图回看听歌记录。")
+        }}
+        <div data-whale-previews>
+            <div class="whale-switch" data-whale-tabs hidden>
+                {{ range $features }}<button type="button" id="whale-tab-{{ .id }}" data-whale-tab aria-controls="whale-panel-{{ .id }}">{{ .label }}</button>{{ end }}
+            </div>
+            {{ range $features }}
+            {{ $picture := $.Resources.GetMatch .image }}
+            <section class="whale-preview" id="whale-panel-{{ .id }}" data-whale-panel>
+                <h3 class="whale-preview-title">{{ .label }}</h3>
+                <figure class="whale-window">
+                    <img src="{{ $picture.RelPermalink }}" width="{{ $picture.Width }}" height="{{ $picture.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+                </figure>
+                <p>{{ .copy }}</p>
+            </section>
+            {{ end }}
+        </div>
+        <p class="whale-demo-note">界面截图使用示例曲库与统计数据。</p>
+    </section>
+
+    <section class="whale-download whale-shell" id="download" aria-labelledby="whale-download-title">
+        <div>
+            <h2 id="whale-download-title">下载 Little Whale Player</h2>
+            <p>v{{ .Params.version }} · Windows x64</p>
+        </div>
+        <div class="whale-download-options">
+            <a class="whale-button whale-primary" href="{{ .Params.installer }}"><span aria-hidden="true">↓</span> 下载安装包（EXE）</a>
+            <a class="whale-button whale-outline" href="{{ .Params.archive }}">下载 ZIP</a>
+        </div>
+        <p class="whale-download-note">安装程序未做 Windows 数字签名。ZIP 内附许可证和第三方声明。</p>
+    </section>
+
+    <div class="whale-credits whale-shell">
+        <p>基于 <a href="https://github.com/nya-owo/cloudy">Cloudy</a> 开发，使用 Go 和 MyGo，采用 AGPL-3.0。</p>
+        <nav aria-label="项目链接">
+            <a href="{{ .Params.release }}">发布记录 ↗</a>
+            {{ with $article }}<a href="{{ .RelPermalink }}">发布文章 ↗</a>{{ end }}
+        </nav>
+    </div>
+</div>
+{{ end }}
