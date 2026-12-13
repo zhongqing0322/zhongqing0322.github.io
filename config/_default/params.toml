@@ -1,3 +1,5 @@
+displayName = "星野可乐"
+
 # Pages placed under these sections will be shown on homepage and archive page.
 mainSections = ["post"]
 # Output page's full content in RSS.
@@ -54,3 +56,9 @@ SortBy              = "default"
 
     # See all the available configurations at https://github.com/CaiJimmy/hugo-theme-stack/blob/master/config/_default/params.toml
     # Copy the configurations you need from there and paste it here.
+
+# Set src to a licensed same-site MP3 path to enable the one-track player.
+[music]
+    title = "鱼玄机"
+    src = "music/yu-xuan-ji.mp3"
+    autoplay = true

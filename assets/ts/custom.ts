@@ -168,12 +168,6 @@ document.querySelectorAll<HTMLDialogElement>('.journal-dialog').forEach(dialog =
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog(dialog);
     });
 });
-const profileDialog = document.querySelector<HTMLDialogElement>('#profile-dialog');
-if (profileDialog) document.querySelectorAll<HTMLElement>('.signature-avatar, .signature-about').forEach(trigger => trigger.addEventListener('click', event => {
-    if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
-    event.preventDefault(); openDialog(profileDialog, trigger);
-}));
-
 type SearchNote = { title: string; content: string; permalink: string; date: string };
 const searchDialog = document.querySelector<HTMLDialogElement>('#search-dialog');
 if (searchDialog) {

@@ -1,7 +1,7 @@
 # Change baseurl before deploy
 baseurl = "https://zhongqing0322.github.io/"
 locale  = "zh-CN"
-title   = "zhongqing0322 的博客"
+title   = "星野可乐的博客"
 
 # Theme i18n support
 # See all available values at https://github.com/CaiJimmy/hugo-theme-stack/tree/master/i18n

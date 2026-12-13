@@ -1,0 +1,14 @@
+{{ define "body-class" }}template-archives{{ end }}
+{{ define "main" }}
+<header class="page-intro"><p class="eyebrow">PROJECTS</p><h1>作品</h1><p>从一个想法开始，再一点点把它做出来。</p></header>
+<section class="journal-archive-year" aria-labelledby="all-projects">
+  <div class="archive-year-heading"><h2 id="all-projects">我的项目</h2></div>
+  {{ range .RegularPages }}
+  <article class="entry-row">
+    {{ with .Resources.GetMatch "whale.webp" }}<img src="{{ .RelPermalink }}" width="36" height="36" alt="">{{ end }}
+    <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></div>
+    {{ with .Params.version }}<span>v{{ . }}</span>{{ end }}
+  </article>
+  {{ end }}
+</section>
+{{ end }}

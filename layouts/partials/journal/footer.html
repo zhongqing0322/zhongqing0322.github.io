@@ -1,4 +1,7 @@
 <footer class="journal-footer">
-    <div class="footer-top"><a class="footer-brand" href="{{ .Site.Home.RelPermalink }}">zhongqing0322<span>.</span></a><p>把值得留下的，慢慢写下来。</p><div><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">GitHub</a><a href="{{ "index.xml" | relURL }}">RSS</a><a href="{{ "about/" | relURL }}">关于</a></div></div>
-    <div class="footer-bottom"><span>© {{ now.Format "2006" }} ZHONGQING0322 · NOTES & STORIES</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Theme <a href="https://github.com/CaiJimmy/hugo-theme-stack">Stack</a> / Jimmy Cai</span></div>
+    <p class="journal-footer-motto">把值得留下的，慢慢写下来。</p>
+    <nav class="journal-footer-links" aria-label="页脚链接">
+        <a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ "index.xml" | relURL }}" aria-label="RSS 订阅">RSS</a>
+    </nav>
 </footer>
