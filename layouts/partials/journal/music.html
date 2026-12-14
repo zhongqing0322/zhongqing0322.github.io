@@ -1,19 +1,29 @@
 {{ with .Site.Params.music }}
 {{ if .src }}
 <section class="journal-music" data-journal-music data-autoplay="{{ .autoplay }}" aria-label="博客音乐">
+    {{ with .cover }}
+        {{ with resources.Get . }}
+        <span class="journal-music-cover" aria-hidden="true">
+            <img src="{{ .RelPermalink }}" alt="" width="64" height="64" decoding="async">
+        </span>
+        {{ end }}
+    {{ end }}
+    <div class="journal-music-track">
+        <div class="journal-music-meta">
+            <span class="journal-music-title">{{ .title }}</span>
+            {{ with .artist }}<span class="journal-music-artist">{{ . }}</span>{{ end }}
+        </div>
+        <div class="journal-music-timeline">
+            <input data-music-seek type="range" min="0" max="0" step="1" value="0" disabled aria-label="播放进度">
+            <span data-music-time>0:00</span>
+        </div>
+    </div>
     <button type="button" class="journal-music-play" data-music-play aria-label="播放">
         <svg data-music-icon-play width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         <svg data-music-icon-pause hidden width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
     </button>
-    <div class="journal-music-track">
-        <div class="journal-music-meta">
-            <span class="journal-music-title">{{ .title }}</span>
-            <span data-music-time>0:00</span>
-        </div>
-        <input data-music-seek type="range" min="0" max="0" step="1" value="0" disabled aria-label="播放进度">
-    </div>
     <p class="journal-music-status" data-music-status role="status" hidden></p>
-    <audio src="{{ .src | relURL }}" preload="none" data-music-audio></audio>
+    <audio src="{{ .src | relURL }}" preload="none"{{ if .loop }} loop{{ end }} data-music-audio></audio>
     <noscript><a class="journal-music-noscript" href="{{ .src | relURL }}">播放 {{ .title }}</a></noscript>
 </section>
 {{ $script := resources.Get "ts/journal-music.js" | minify | fingerprint }}

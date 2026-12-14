@@ -60,5 +60,8 @@ SortBy              = "default"
 # Set src to a licensed same-site MP3 path to enable the one-track player.
 [music]
     title = "鱼玄机"
+    artist = "hanser"
+    cover = "img/yu-xuan-ji-cover.webp"
     src = "music/yu-xuan-ji.mp3"
     autoplay = true
+    loop = true

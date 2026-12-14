@@ -33,12 +33,14 @@
         const playing = !audio.paused && !audio.ended;
         root.toggleAttribute('data-playing', playing);
         play.setAttribute('aria-label', playing ? '暂停' : '播放');
-        iconPlay.hidden = playing;
-        iconPause.hidden = !playing;
+        iconPlay.toggleAttribute('hidden', playing);
+        iconPause.toggleAttribute('hidden', !playing);
         const ready = Number.isFinite(audio.duration) && audio.duration > 0;
         seek.disabled = !ready;
         seek.max = ready ? String(Math.floor(audio.duration)) : '0';
         seek.value = String(Math.floor(audio.currentTime));
+        const max = Number(seek.max);
+        seek.style.setProperty('--song-progress', max > 0 ? (100 * Number(seek.value) / max) + '%' : '0%');
         time.textContent = format(audio.currentTime) + (ready ? ' / ' + format(audio.duration) : '');
     }
     async function start(isAutomatic = false) {
@@ -82,6 +84,10 @@
         try { sessionStorage.setItem(key, JSON.stringify({ stopped, position: 0 })); } catch {}
         sync();
     });
+    audio.addEventListener('playing', () => root.toggleAttribute('data-spinning', true));
+    for (const event of ['pause', 'ended', 'waiting', 'error', 'emptied']) {
+        audio.addEventListener(event, () => root.toggleAttribute('data-spinning', false));
+    }
     audio.addEventListener('error', () => notice('这首歌暂时无法播放。'));
     for (const event of ['durationchange', 'timeupdate', 'play', 'pause', 'seeked']) audio.addEventListener(event, sync);
     window.addEventListener('pagehide', () => { if (!audio.ended) save(); });
