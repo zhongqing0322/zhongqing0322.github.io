@@ -20,9 +20,16 @@
             <p class="cover-description">记下所学，也留下那些不想忘记的瞬间。<br>在匆忙的世界里，保留一点认真感受的时间。</p>
             <div class="hero-actions">
                 <a class="scene-read" href="#writing"><span>开始阅读</span><span class="scene-read-arrow" aria-hidden="true">↗</span></a>
-
             </div>
-            <div class="cover-footnote"><span>写作</span><i></i><span>技术</span><i></i><span>生活</span><nav class="signature-socials" aria-label="社交链接"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a></nav></div>
+            <div class="cover-journal-strip">
+                <div class="journal-status">
+                    <span class="journal-stamp" aria-hidden="true">✳</span>
+                    {{ with index $posts 0 }}<span>最近更新 · {{ .Date.Format "2006.01.02" }}</span>{{ end }}
+                    <i></i>
+                    <span>{{ len $posts }} 篇记录</span>
+                </div>
+                <nav class="signature-socials" aria-label="社交链接"><a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">{{ partial "helper/icon" "brand-github" }}<span>GitHub</span></a></nav>
+            </div>
         </div>
         <div class="hero-art">
             <div class="art-stack" aria-hidden="true"></div>
@@ -73,13 +80,13 @@
                     <span class="page-fold" aria-hidden="true"></span>
                 </article>
                 {{ end }}
-                {{ range after 1 (first 6 $posts) }}<article class="field-entry-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><span>{{ .ReadingTime }} 分钟</span></article>{{ end }}
+                {{ range after 1 (first 6 $posts) }}<article class="field-entry-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><div class="entry-row-main"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div><div class="entry-row-meta">{{ range first 1 (.GetTerms "categories") }}<span class="entry-row-cat">{{ .Title }}</span>{{ end }}<span>{{ .ReadingTime }} 分钟</span></div></article>{{ end }}
                 <div class="desk-note"><span class="desk-note-icon" aria-hidden="true">✳</span><div><strong>把想法留在这里</strong><p>技术笔记、生活发现，以及值得回看的每一次尝试。</p></div></div>
             </div>
             <aside class="field-index" aria-label="博客索引">
                 {{ with site.GetPage "/projects/little-whale-player" }}
-                <section class="index-card">
-                    <div class="small-card-heading"><h3>作品</h3></div>
+                <section class="index-card index-card-featured">
+                    <div class="small-card-heading"><h3>精选作品</h3><span>FEATURED</span></div>
                     <a class="index-link" href="{{ .RelPermalink }}">
                         {{ with .Resources.GetMatch "whale.webp" }}<img class="index-icon" src="{{ .RelPermalink }}" width="38" height="38" alt="">{{ end }}
                         <span><strong>Little Whale Player</strong><small>功能预览与 Windows 下载</small></span>
