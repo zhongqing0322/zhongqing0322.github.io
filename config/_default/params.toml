@@ -4,7 +4,7 @@ displayName = "星野可乐"
 mainSections = ["post"]
 # Output page's full content in RSS.
 rssFullContent = true
-favicon        = "img/favicon.svg"
+favicon        = "img/favicon-bright-cola.png"
 
 # Accepted values: "default", "lastmod"
 # default = see https://gohugo.io/quick-reference/glossary/#default-sort-order
