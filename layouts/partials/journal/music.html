@@ -22,6 +22,11 @@
         <svg data-music-icon-play width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         <svg data-music-icon-pause hidden width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
     </button>
+    <button type="button" class="journal-music-toggle" data-music-toggle hidden aria-expanded="false" aria-label="展开音乐播放器">
+        <svg class="journal-music-note" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5H9zm11-2a2.5 2.5 0 1 1-2.5-2.5H20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="journal-music-chevron" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="journal-music-playing-dot" aria-hidden="true"></span>
+    </button>
     <p class="journal-music-status" data-music-status role="status" hidden></p>
     <audio src="{{ .src | relURL }}" preload="none"{{ if .loop }} loop{{ end }} data-music-audio></audio>
     <noscript><a class="journal-music-noscript" href="{{ .src | relURL }}">播放 {{ .title }}</a></noscript>

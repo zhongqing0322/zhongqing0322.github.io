@@ -684,6 +684,62 @@ html[data-motion="paused"]::view-transition-new(root) { animation: none; }
     .journal-music { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); width: min(260px, calc(100vw - 20px)); gap: 0 8px; }
     .journal-site .journal-footer { padding-bottom: 88px; }
 }
+/* Leave the desktop player and the no-JavaScript fallback unchanged. */
+.journal-music-toggle { display: none; }
+@media (max-width: 640px) {
+    .journal-music[data-can-collapse] {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .journal-music[data-can-collapse][data-mobile-expanded] {
+        width: min(300px, calc(100vw - 20px));
+        grid-template-columns: minmax(0, 1fr) 44px 44px;
+        gap: 0 6px;
+    }
+    .journal-music[data-can-collapse][data-mobile-expanded]:has(.journal-music-cover) {
+        grid-template-columns: 46px minmax(0, 1fr) 44px 44px;
+    }
+    .journal-music[data-can-collapse][data-mobile-expanded] .journal-music-cover { width: 46px; height: 46px; }
+    .journal-music[data-can-collapse]:not([data-mobile-expanded]) {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        gap: 0;
+        grid-template-columns: 1fr;
+        border-radius: 50%;
+    }
+    .journal-music[data-can-collapse]:not([data-mobile-expanded]) > :is(.journal-music-cover, .journal-music-track, .journal-music-play, .journal-music-status) {
+        display: none;
+    }
+    .journal-music-toggle {
+        display: grid;
+        place-items: center;
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        padding: 0;
+        color: var(--song-ink);
+        background: transparent;
+        cursor: pointer;
+    }
+    .journal-music-toggle:hover { background: var(--song-button); }
+    .journal-music-chevron,
+    .journal-music[data-mobile-expanded] .journal-music-note,
+    .journal-music-playing-dot { display: none; }
+    .journal-music[data-mobile-expanded] .journal-music-chevron { display: block; }
+    .journal-music[data-playing]:not([data-mobile-expanded]) .journal-music-playing-dot {
+        display: block;
+        position: absolute;
+        right: 9px;
+        bottom: 9px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--song-accent);
+    }
+}
 @media (prefers-reduced-motion: reduce) {
     .journal-music-cover img { animation: none; }
     .journal-music-play { transition: none; }

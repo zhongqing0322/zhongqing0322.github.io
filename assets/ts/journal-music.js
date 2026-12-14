@@ -3,6 +3,7 @@
     if (!root) return;
     const audio = root.querySelector('[data-music-audio]');
     const play = root.querySelector('[data-music-play]');
+    const toggle = root.querySelector('[data-music-toggle]');
     const seek = root.querySelector('[data-music-seek]');
     const time = root.querySelector('[data-music-time]');
     const status = root.querySelector('[data-music-status]');
@@ -16,6 +17,24 @@
     let stopped = stored.stopped === true;
     let restored = false;
     audio.volume = 0.35;
+
+    if (toggle) {
+        function setExpanded(expanded) {
+            root.toggleAttribute('data-mobile-expanded', expanded);
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.setAttribute('aria-label', expanded ? '收起音乐播放器' : '展开音乐播放器');
+        }
+        toggle.addEventListener('click', () => setExpanded(!root.hasAttribute('data-mobile-expanded')));
+        root.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && root.hasAttribute('data-mobile-expanded') && toggle.getClientRects().length) {
+                event.stopPropagation();
+                setExpanded(false);
+                toggle.focus();
+            }
+        });
+        toggle.hidden = false;
+        root.setAttribute('data-can-collapse', '');
+    }
 
     function save() {
         const position = restored ? audio.currentTime : stored.position;
