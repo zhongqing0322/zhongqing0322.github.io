@@ -1,11 +1,11 @@
 ---
 title: "Little Whale Player"
-description: "三个来源，一个播放器。把本地曲库、网易云音乐和 QQ 音乐放进同一个 Windows 播放器。"
+description: "小鲸鱼播放器 3.0：本地、网易云、QQ 音乐和 B 站，统一播放与歌单管理。"
 layout: "little-whale"
 url: "/projects/little-whale-player/"
-version: "2.0.15"
+version: "3.0.0"
 github: "https://github.com/zhongqing0322/little-whale-player"
-release: "https://github.com/zhongqing0322/little-whale-player/releases/tag/v2.0.15"
-installer: "https://github.com/zhongqing0322/little-whale-player/releases/download/v2.0.15/Little-Whale-Player-2.0.15-Setup.exe"
-archive: "https://github.com/zhongqing0322/little-whale-player/releases/download/v2.0.15/Little-Whale-Player-2.0.15-Windows-x64.zip"
+release: "https://github.com/zhongqing0322/little-whale-player/releases/tag/v3.0.0"
+installer: "https://github.com/zhongqing0322/little-whale-player/releases/download/v3.0.0/Little-Whale-Player-3.0.0-Setup.exe"
+archive: "https://github.com/zhongqing0322/little-whale-player/releases/download/v3.0.0/Little-Whale-Player-3.0.0-Windows-x64.zip"
 ---

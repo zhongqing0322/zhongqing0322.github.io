@@ -121,8 +121,8 @@
 .legend{width:54%;display:grid;gap:.38cqw;font-size:1.02cqw}
 .legend span{display:grid;grid-template-columns:6.2cqw 1fr;align-items:center;gap:.8cqw;transition:opacity .43s ease}
 .legend span i{height:.43cqw;background:var(--series);border-radius:9px}
-.local{--series:#367c73}.netease{--series:#c95570}.qq{--series:#5277ba}
-.app-stats.filtered .legend :is(.local,.netease){opacity:.18}
+.local{--series:#367c73}.netease{--series:#c95570}.qq{--series:#5277ba}.bilibili{--series:#a06b9e}
+.app-stats.filtered .legend :is(.local,.netease,.bilibili){opacity:.18}
 .chart-panel{margin-top:1.25cqw}
 .chart-title{display:flex;justify-content:space-between;align-items:center;font-size:1.58cqw}
 .chart-title b{border-radius:99px;padding:.2cqw .65cqw;background:#fff9;font-size:1.05cqw}
@@ -140,6 +140,10 @@
 .demo-figure figcaption{display:flex;gap:4px 12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 .demo-figure figcaption strong{color:var(--ink)}
 .preview-note{font-size:12px;color:var(--muted);margin:7px 0 0}
+.release-features{margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+.release-features h2{font:700 19px/1.4 var(--sans);margin:0 0 12px}
+.release-features p{margin:10px 0;color:var(--muted);font-size:14px}
+.release-features strong{color:var(--ink)}
 .product-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .product-foot p{margin:0}.product-foot nav{display:flex;gap:15px;flex-wrap:wrap}
 @media(max-width:670px){.whale-product-page.journal-inner main.main.journal-main{width:calc(100% - 28px);margin:24px auto 36px}.product{padding:19px 15px}.product .heading{gap:10px}.product .heading img{width:39px;height:39px}.version{margin-left:0}.product-foot{align-items:flex-start;flex-direction:column}.demo-stage{border-radius:9px}.demo-head h2{font-size:15px}}

@@ -10,20 +10,22 @@ const songData = [
     ["晴空边缘","沿海手记","4:20",stage.dataset.cover3],
     ["海面之下","午夜电台","4:33",stage.dataset.cover5],["逆光","沿海手记","4:46",stage.dataset.cover6]
 ];
-const series = [[68,47,51,88,81,58,49],[56,39,46,51,74,35,56],[72,61,56,72,35,50,42]];
-const classes = ["local","netease","qq"];
+const series = [[68,47,51,88,81,58,49],[56,39,46,51,74,35,56],[72,61,56,72,35,50,42],[28,35,24,15,30,22,17]];
+const classes = ["local","netease","qq","bilibili"];
 const captions=[
     ["播放与歌词","播放进度前进，歌词逐句高亮。"],
     ["本地曲库","从左侧打开「沿海手记」，切换到歌单歌曲。"],
+    ["B 站收藏夹","展开 B 站收藏夹，以同一套歌曲列表浏览和播放。"],
     ["听歌统计","选中 QQ 音乐，时长、来源和图柱同步更新。"]
 ];
 const cursorPaths=[
     [[0,26,76],[.85,22,80],[1.2,22,80],[1.9,40,57],[5.9,44,54],[6.9,50,5]],
     [[0,50,5],[1.4,7,42],[1.8,7,42],[3.0,33,64],[4.9,47,70],[6.6,6,55]],
+    [[0,6,55],[1.4,8,67],[1.8,8,67],[3.2,45,46],[6.6,6,55]],
     [[0,6,55],[1.65,72,19],[2.05,72,19],[3.2,74,62],[5.4,79,67],[7.4,80,67]]
 ];
-const clickTimes=[[1.18],[1.8],[2.05]];
-const length=23.4;
+const clickTimes=[[1.18],[1.8],[1.8],[2.05]];
+const length=30.6;
 let elapsed=0, last=null, raf=0, current=-1, playlist=null, filtered=null, activeLyric=-1, secondsShown=-1;
 let playing=!pausedPreference.matches, inView=true;
 
@@ -51,12 +53,16 @@ function applyPlayback(t){
 function applyLibrary(opened){
     if(playlist===opened)return;
     playlist=opened;
+    const bili=opened==="bilibili";
     byId("side-local").classList.toggle("selected",!opened);
-    byId("side-playlist").classList.toggle("selected",opened);
-    byId("library-title").textContent=opened?"沿海手记":"本地音乐";
+    byId("side-playlist").classList.toggle("selected",opened===true);
+    byId("side-bilibili").classList.toggle("selected",bili);
+    byId("library-source").textContent=bili?"B 站收藏夹":"本地";
+    byId("library-title").textContent=bili?"海边音乐会":opened?"沿海手记":"本地音乐";
     byId("library-subtitle").textContent=opened?"4 首歌曲":"7 首歌曲";
     byId("library-summary").textContent=opened?"共 4 首 · 16 分钟":"共 7 首 · 29 分钟";
     const rows=opened?songData.filter(track=>track[1]==="沿海手记"):songData;
+    byId("app-library").querySelector(".library-head>img").src=bili?stage.dataset.cover5:stage.dataset.cover1;
     byId("song-list").replaceChildren(...rows.map(([name,album,length,cover],index)=>{
         const row=document.createElement("div");
         row.className="song-row"+(index===0?" selected":"");
@@ -64,6 +70,7 @@ function applyLibrary(opened){
         row.children[0].textContent=index+1;
         row.children[1].src=cover;
         row.querySelector("b").textContent=name;
+        if(bili)row.querySelector("small").textContent="B 站 · Little Whale Studio";
         row.children[3].textContent=album;
         row.children[4].textContent=length;
         return row;
@@ -87,8 +94,8 @@ function applyStats(qq){
     byId("app-stats").classList.toggle("filtered",qq);
     byId("stats-all").classList.toggle("quiet",qq);
     byId("stats-qq").classList.toggle("chosen",qq);
-    byId("total").textContent=qq?"6小时28分":"19小时47分";
-    byId("days").textContent=qq?"7 个收听日 · 1 首歌曲":"7 个收听日 · 3 首歌曲";
+    byId("total").textContent=qq?"6小时28分":"22小时31分";
+    byId("days").textContent=qq?"7 个收听日 · 1 首歌曲":"7 个收听日 · 4 首歌曲";
     tracks.forEach((items,index)=>items.forEach((item,source)=>{
         item.style.setProperty("--height",100*(qq&&source!==2?0:series[source][index])/270+"%");
     }));
@@ -98,10 +105,11 @@ function chooseScene(scene){
     current=scene;
     scenes[0].setAttribute("aria-hidden",String(scene!==0));
     scenes[1].setAttribute("aria-hidden",String(scene===0));
-    byId("app-library").hidden=scene===2;byId("app-stats").hidden=scene!==2;
-    byId("side-stats").classList.toggle("selected",scene===2);
-    byId("side-local").classList.toggle("selected",scene!==2&&!playlist);
-    byId("side-playlist").classList.toggle("selected",scene===1&&playlist);
+    byId("app-library").hidden=scene===3;byId("app-stats").hidden=scene!==3;
+    byId("side-stats").classList.toggle("selected",scene===3);
+    byId("side-local").classList.toggle("selected",scene===1&&!playlist);
+    byId("side-playlist").classList.toggle("selected",scene===1&&playlist===true);
+    byId("side-bilibili").classList.toggle("selected",scene===2&&playlist==="bilibili");
     byId("caption-title").textContent=captions[scene][0];
     byId("caption-text").textContent=captions[scene][1];
 }
@@ -121,12 +129,13 @@ function pointer(scene,t){
     wave.style.transform="scale("+(.55+Math.max(0,Math.min(1,phase)))+")";
 }
 function paint(t){
-    const scene=t<7.2?0:t<14.4?1:2;
-    const local=t-[0,7.2,14.4][scene];
+    const scene=t<7.2?0:t<14.4?1:t<21.6?2:3;
+    const local=t-[0,7.2,14.4,21.6][scene];
     chooseScene(scene);
     if(scene===0)applyPlayback(local);
     if(scene===1)applyLibrary(local>=1.8);
-    if(scene===2)applyStats(local>=2.05);
+    if(scene===2)applyLibrary(local>=1.8?"bilibili":true);
+    if(scene===3)applyStats(local>=2.05);
     pointer(scene,local);
     byId("demo-progress").style.transform="scaleX("+t/length+")";
 }

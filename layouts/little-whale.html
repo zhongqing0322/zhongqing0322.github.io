@@ -21,7 +21,7 @@
 <article class="product" aria-labelledby="title">
 <span class="work-tag">作品</span>
 <div class="heading"><img src="{{ $logo.RelPermalink }}" alt=""><h1 id="title">Little Whale Player</h1></div>
-<p class="deck">在同一个桌面播放器里，听本地曲库、网易云音乐和 QQ 音乐。</p>
+<p class="deck">在同一个桌面播放器里，听本地曲库、网易云音乐、QQ 音乐和 B 站。</p>
 <div class="actions">
 <a class="download" href="{{ .Params.installer }}"><span aria-hidden="true">↓</span> 下载 Windows 版</a>
 <a href="{{ .Params.github }}">查看源码 ↗</a>
@@ -67,12 +67,14 @@
           <div class="side-link" id="side-playlist"><img src="{{ $cover1.RelPermalink }}" width="18" height="18" alt=""> 沿海手记</div>
           <div class="side-link"><img src="{{ $cover2.RelPermalink }}" width="18" height="18" alt=""> 午夜电台</div>
           <div class="side-link" id="side-stats"><span>▥</span> 统计</div>
+          <div class="side-group"><span>B 站 · 收藏夹</span><span>⌄</span></div>
+          <div class="side-link" id="side-bilibili"><img src="{{ $cover5.RelPermalink }}" width="18" height="18" alt=""> 海边音乐会</div>
         </aside>
         <div class="app-main">
           <section class="app-library" id="app-library">
             <div class="library-head">
               <img src="{{ $cover1.RelPermalink }}" width="146" height="146" alt="">
-              <div><small>本地</small><h3 id="library-title">本地音乐</h3><p id="library-subtitle">7 首歌曲</p>
+              <div><small id="library-source">本地</small><h3 id="library-title">本地音乐</h3><p id="library-subtitle">7 首歌曲</p>
               <div class="library-actions"><b>▶ 播放</b><span>⇄</span><span>＋</span><span>···</span></div></div>
             </div>
             <div class="library-toolbar"><span id="library-summary">共 7 首 · 29 分钟</span><span>⌕　在列表内搜索　　默认排序 ⌄</span></div>
@@ -82,10 +84,10 @@
             <h3>听歌统计</h3>
             <div class="stats-filters">
               <div class="segments"><span>近 7 天</span><span>近 30 天</span><b>全部时间</b></div>
-              <div class="segments sources"><b id="stats-all">全部来源</b><span>本地</span><span>网易云</span><span id="stats-qq">QQ 音乐</span></div>
+              <div class="segments sources"><b id="stats-all">全部来源</b><span>本地</span><span>网易云</span><span id="stats-qq">QQ 音乐</span><span>B 站</span></div>
             </div>
             <div class="stats-summary"><div><small>收听时长</small><strong id="total">19小时47分</strong><small id="days">7 个收听日 · 3 首歌曲</small></div>
-            <div class="legend"><span class="local">本地 <i></i></span><span class="netease">网易云 <i></i></span><span class="qq">QQ 音乐 <i></i></span></div></div>
+            <div class="legend"><span class="local">本地 <i></i></span><span class="netease">网易云 <i></i></span><span class="qq">QQ 音乐 <i></i></span><span class="bilibili">B 站 <i></i></span></div></div>
             <div class="chart-panel"><div class="chart-title"><strong>收听趋势</strong><b>柱状图</b></div>
               <div class="chart-area"><div class="chart-y"><span>4小时30分</span><span>3小时00分</span><span>1小时30分</span><span>0 秒</span></div><div class="chart-bars" id="chart-bars"></div></div>
             </div>
@@ -99,6 +101,12 @@
     <figcaption><strong id="caption-title">播放与歌词</strong><span id="caption-text">播放进度前进，歌词同步高亮。</span></figcaption>
   </figure>
   <p class="preview-note">按小鲸鱼播放器 {{ .Params.version }} 的实际界面制作，演示使用示例资料。</p>
+</section>
+<section class="release-features" aria-labelledby="release-features-title">
+<h2 id="release-features-title">3.0 更新</h2>
+<p><strong>B 站直连。</strong>扫码登录，搜索视频或输入 BV 号，读取收藏夹并播放音频。收藏夹沿用网易云、QQ 音乐的可折叠侧栏与歌曲列表。</p>
+<p><strong>侧栏由你整理。</strong>在「设置 → 侧栏 → 歌单与收藏夹管理」统一管理四个来源的歌单与收藏夹，支持搜索、隐藏和恢复。隐藏只影响左侧显示，原有新建和添加功能保留。</p>
+<p><strong>列表滚动更清楚。</strong>顶部搜索和工具栏固定，边缘柔和过渡。本地歌曲可从曲库移除并保留原文件，自建歌单内仅移出当前歌单。</p>
 </section>
 <footer class="product-foot">
 <p>基于 <a href="https://github.com/nya-owo/cloudy">Cloudy</a> 开发 · AGPL-3.0</p>
