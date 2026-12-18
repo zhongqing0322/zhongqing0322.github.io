@@ -11,7 +11,8 @@
 
 {{ define "main" }}
 {{ $logo := .Resources.GetMatch "whale.webp" }}
-{{ $article := site.GetPage "/post/little-whale-player" }}
+{{ $article := site.GetPage "/post/little-whale-player-3" }}
+{{ $originalArticle := site.GetPage "/post/little-whale-player" }}
 {{ $cover1 := .Resources.GetMatch "demo-cover-1.webp" }}
 {{ $cover2 := .Resources.GetMatch "demo-cover-2.webp" }}
 {{ $cover3 := .Resources.GetMatch "demo-cover-3.webp" }}
@@ -110,7 +111,7 @@
 </section>
 <footer class="product-foot">
 <p>基于 <a href="https://github.com/nya-owo/cloudy">Cloudy</a> 开发 · AGPL-3.0</p>
-<nav aria-label="项目资料"><a href="{{ .Params.archive }}">下载 ZIP</a><a href="{{ .Params.release }}">发布记录 ↗</a>{{ with $article }}<a href="{{ .RelPermalink }}">发布文章 ↗</a>{{ end }}</nav>
+<nav aria-label="项目资料"><a href="{{ .Params.archive }}">下载 ZIP</a><a href="{{ .Params.release }}">发布记录 ↗</a>{{ with $article }}<a href="{{ .RelPermalink }}">3.0 发布文章 ↗</a>{{ end }}{{ with $originalArticle }}<a href="{{ .RelPermalink }}">2.0.15 发布文章 ↗</a>{{ end }}</nav>
 </footer>
 <p class="download-note">安装程序未做 Windows 数字签名。ZIP 内附许可证和第三方声明。</p>
 </article>
