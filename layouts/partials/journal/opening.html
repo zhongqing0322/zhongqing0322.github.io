@@ -1,0 +1,39 @@
+<div class="cinema" hidden>
+    <button type="button" aria-label="跳过开场">
+        <small>TWILIGHT GALLERY　 /　 {{ now.Format "2006" }}</small>
+        <svg viewBox="0 0 360 110" aria-label="星野可乐" role="img" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="skewX(-9) translate(15 0)">
+                <path d="M21 16L22 44M22 18L60 13L58 39L23 43M24 30L53 26"/>
+                <path d="M18 49Q15 59 6 66M15 57L70 51M40 46L38 81M17 70L59 65M5 86Q50 77 77 80"/>
+                <path d="M90 21L91 55M91 23L124 18L122 51L92 54M93 38L121 34M107 21L106 74M89 66L122 61M85 81L125 71"/>
+                <path d="M131 18L162 13L144 33M136 27L152 40M128 45L167 39L158 52M146 44L146 85L134 78"/>
+                <path d="M177 22Q221 18 252 16M193 39L194 66M194 40L218 36L217 59L195 63M236 21Q235 74 234 86L219 79"/>
+                <path d="M316 12Q290 22 272 23L266 47L336 39M304 27L302 85L289 76M283 55Q275 70 257 78M318 55L338 72"/>
+            </g>
+            <path d="M26 103Q138 87 333 96" stroke-width="1.6"/>
+        </svg>
+        <span>点击跳过　↗</span>
+    </button>
+</div>
+<dialog class="journal-dialog profile-dialog" id="author-panel" aria-labelledby="author-name">
+    <button type="button" class="dialog-close" aria-label="关闭个人介绍">×</button>
+    <img src="{{ (resources.Get "img/profile-card.webp").RelPermalink }}" width="78" height="78" alt="">
+    <p class="dialog-eyebrow">ABOUT ME</p>
+    <h2 id="author-name">你好，我是<span>{{ .Site.Params.displayname }}</span></h2>
+    <p>我喜欢听歌，也喜欢写代码。为了把喜欢的音乐收在一起，我做了小鲸鱼播放器。这里记录它的成长，也写一些生活里的小发现。</p>
+    <a class="profile-more" href="{{ "p/welcome/" | relURL }}">读我的第一篇文章 <span>↗</span></a>
+    <a class="profile-github" href="https://github.com/zhongqing0322">{{ partial "helper/icon" "brand-github" }} GitHub</a>
+</dialog>
+<script>
+    try {
+        const intro = document.querySelector('.cinema');
+        if (!sessionStorage.getItem('journal-opening') && !location.hash &&
+            !document.documentElement.classList.contains('scene-entered') &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            localStorage.getItem('journal-motion') !== 'paused') {
+            sessionStorage.setItem('journal-opening', '1');
+            intro.hidden = false;
+            setTimeout(() => { intro.hidden = true; }, 2750);
+        }
+    } catch {}
+</script>

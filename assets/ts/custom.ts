@@ -29,21 +29,8 @@ window.addEventListener('pageshow', updatePageDirection);
 window.addEventListener('pagehide', () => {
     try { sessionStorage.setItem('journal-page-source', location.href); } catch {}
 });
-const motionButton = document.querySelector<HTMLButtonElement>('.motion-toggle');
-const updateMotion = (paused: boolean) => {
-    root.dataset.motion = paused ? 'paused' : 'running';
-    if (paused) root.classList.add('scene-entered');
-    motionButton?.setAttribute('aria-pressed', String(paused));
-    const label = motionButton?.querySelector('.motion-label');
-    if (label) label.textContent = paused ? '播放动效' : '暂停动效';
-    window.dispatchEvent(new Event('journal:motion'));
-};
-updateMotion(readPreference('journal-motion') === 'paused');
-motionButton?.addEventListener('click', () => {
-    const paused = root.dataset.motion !== 'paused';
-    savePreference('journal-motion', paused ? 'paused' : 'running');
-    updateMotion(paused);
-});
+root.dataset.motion = readPreference('journal-motion') === 'paused' ? 'paused' : 'running';
+if (root.dataset.motion === 'paused') root.classList.add('scene-entered');
 
 const cover = document.querySelector<HTMLElement>('.cover-window');
 if (cover) {
@@ -54,6 +41,7 @@ if (cover) {
         frame = 0;
         if (!motionAllowed()) return;
         const progress = Math.max(0, Math.min((window.scrollY - sceneTop + 70) / 420, 1));
+        cover.style.setProperty('--distance', String(progress));
         cover.style.setProperty('--scene-shift', `${progress * (window.innerWidth < 761 ? 45 : 105)}px`);
         cover.style.setProperty('--sky-scroll', `${progress * 18}px`);
         cover.style.setProperty('--copy-scroll', `${progress * -20}px`);
@@ -269,7 +257,7 @@ if (header) {
         const nextDirection = delta > 0 ? 1 : -1;
         distance = direction === nextDirection ? distance + Math.abs(delta) : Math.abs(delta);
         direction = nextDirection;
-        if (distance >= 12) { header.classList.toggle('header-hidden', direction === 1 && y > header.offsetHeight + 40); distance = 0; }
+        if (distance >= 12) { header.classList.toggle('header-hidden', direction === 1 && y > header.offsetHeight); distance = 0; }
     };
     window.addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(updateHeader); } }, { passive: true });
     header.addEventListener('focusin', () => header.classList.remove('header-hidden'));
@@ -277,13 +265,25 @@ if (header) {
 
 // Reveal the new theme from the same control in either direction.
 const themeButton = document.querySelector<HTMLButtonElement>('#dark-mode-toggle');
-let replayingThemeClick = false;
+function setPalette(scheme: 'light' | 'dark') {
+    root.dataset.scheme = scheme;
+    savePreference('StackColorScheme', scheme);
+    window.dispatchEvent(new CustomEvent('onColorSchemeChange', {detail:scheme}));
+}
 let themeTransitioning = false;
 themeButton?.addEventListener('click', event => {
-    const doc = document as Document & { startViewTransition?: (callback: () => void) => { ready: Promise<void>; finished: Promise<void> } };
-    if (replayingThemeClick || !doc.startViewTransition || !motionAllowed()) return;
     event.stopImmediatePropagation();
     if (themeTransitioning) return;
+    const doc = document as Document & { startViewTransition?: (callback: () => void) => { ready: Promise<void>; finished: Promise<void> } };
+    const flip = () => {
+        const until = new Date();
+        const hour = until.getHours();
+        until.setHours(hour < 6 ? 6 : hour < 16 ? 16 : hour < 19 ? 19 : 30, 0, 0, 0);
+        savePreference('journal-manual-until', String(until.getTime()));
+        root.removeAttribute('data-clock');
+        setPalette(root.dataset.scheme === 'dark' ? 'light' : 'dark');
+    };
+    if (!doc.startViewTransition || !motionAllowed()) return flip();
     themeTransitioning = true;
     const bounds = themeButton.getBoundingClientRect();
     // Keyboard activation starts at the button centre as well.
@@ -291,11 +291,7 @@ themeButton?.addEventListener('click', event => {
     const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
     root.dataset.themeTransition = 'circle';
-    const transition = doc.startViewTransition(() => {
-        replayingThemeClick = true;
-        try { themeButton.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
-        finally { replayingThemeClick = false; }
-    });
+    const transition = doc.startViewTransition(flip);
     void transition.ready.then(() => {
         root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, {
             duration: 560,
@@ -309,3 +305,121 @@ themeButton?.addEventListener('click', event => {
         themeTransitioning = false;
     });
 }, { capture: true });
+
+// Each visit starts with the local sky unless the reader chose a fixed theme.
+function refreshSky() {
+    const hour = new Date().getHours();
+    root.dataset.period = hour < 6 || hour >= 19 ? 'night' : hour < 16 ? 'morning' : 'dusk';
+    const automatic = Number(readPreference('journal-manual-until')) <= Date.now();
+    if (automatic) {
+        const scheme = root.dataset.period === 'night' ? 'dark' : 'light';
+        if (root.dataset.scheme !== scheme) {
+            setPalette(scheme);
+        }
+    }
+    root.toggleAttribute('data-clock', automatic);
+}
+const photoClock = document.querySelector<HTMLTimeElement>('.photo-clock');
+const dateLabel = new Intl.DateTimeFormat('zh-CN', { month:'long', day:'numeric', weekday:'short' });
+let clockTimer: number;
+const age = document.querySelector<HTMLElement>('.journal-age');
+function updateClock() {
+    window.clearTimeout(clockTimer);
+    const now = new Date();
+    refreshSky();
+    if (photoClock) {
+        const digits = [now.getHours(),now.getMinutes()].map(v => String(v).padStart(2,'0')).join(':');
+        photoClock.dateTime = digits;
+        photoClock.querySelector('strong')!.textContent = digits;
+        photoClock.querySelector('span')!.textContent = dateLabel.format(now);
+        photoClock.hidden = false;
+    }
+    clockTimer = window.setTimeout(updateClock, 60000 - Date.now() % 60000);
+    if (age) {
+        const elapsed = Math.max(0, Math.floor(Date.now() / 1000 - Number(age.dataset.since)));
+        age.textContent = '从第一篇文章起，已陪伴你 ' + Math.floor(elapsed / 86400) + ' 天 ' + Math.floor(elapsed / 3600 % 24) + ' 小时';
+    }
+}
+updateClock();
+window.addEventListener('pageshow', updateClock);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
+
+const author = document.querySelector<HTMLDialogElement>('#author-panel');
+const portrait = document.querySelector<HTMLElement>('.cover-identity');
+if (author && portrait) portrait.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openDialog(author, portrait);
+});
+
+const intro = document.querySelector<HTMLElement>('.cinema');
+if (intro) {
+    const skip = () => { intro.hidden = true; };
+    intro.addEventListener('click', skip);
+    intro.addEventListener('animationend', e => { if (e.animationName === 'lift-curtain') skip(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Tab') skip(); });
+    document.addEventListener('wheel', skip, { passive: true });
+    window.addEventListener('journal:motion', skip);
+    reducedMotion.addEventListener('change', skip);
+
+}
+const flyHome = document.querySelector<HTMLButtonElement>('.fly-home');
+const progressLine = document.querySelector<HTMLElement>('.reading-line');
+const story = document.querySelector<HTMLElement>('.article-content');
+let waiting = false;
+function measureRead() {
+    waiting = false;
+    const box = story?.getBoundingClientRect();
+    const ratio = box ? (innerHeight - box.top) / Math.max(box.height,1)
+        : scrollY / Math.max(1,root.scrollHeight - innerHeight);
+    if (progressLine) progressLine.style.transform = 'scaleX(' + Math.max(0, Math.min(1,ratio)) + ')';
+    header?.classList.toggle('drifting', scrollY > 40);
+    if (flyHome) flyHome.hidden = scrollY < 300;
+}
+function scheduleRead() {
+    if (!waiting) { waiting = true; requestAnimationFrame(measureRead); }
+}
+window.addEventListener('scroll', scheduleRead, { passive:true });
+window.addEventListener('resize', scheduleRead);
+window.addEventListener('pageshow', scheduleRead);
+measureRead();
+flyHome?.addEventListener('click', () => {
+    if (motionAllowed()) flyHome.animate([{transform:'none'}, {transform:'translate(18px,-85px)',opacity:0}], {duration:420});
+    window.scrollTo({top:0, behavior:motionAllowed() ? 'smooth' : 'instant'});
+    document.querySelector<HTMLElement>('#main-content')?.focus({preventScroll:true});
+});
+import { mountMapleTrail } from './maple';
+const trail = document.querySelector<HTMLElement>('.maple-trail');
+if (trail) mountMapleTrail(trail, () => motionAllowed() && finePointer.matches);
+
+const flight = document.querySelector<HTMLButtonElement>('.footer-flight');
+const route = flight?.querySelector<SVGPathElement>('.flight-path');
+const plane = flight?.querySelector<SVGGElement>('.footer-plane');
+if (flight && plane && route) {
+    const resting = plane.getAttribute('transform')!;
+    flight.addEventListener('click', () => {
+        if (flight.classList.contains('in-flight')) return;
+        if (!motionAllowed()) {
+            plane.setAttribute('transform', plane.getAttribute('transform') === resting ? 'translate(144 36) rotate(-144)' : resting);
+            return;
+        }
+        flight.classList.add('in-flight');
+        const length = route.getTotalLength();
+        const start = performance.now();
+        function fly(now: number) {
+            const t = Math.min(1, Math.max(0, (now - start) / 3000));
+            if (t >= 1 || !motionAllowed()) {
+                plane!.setAttribute('transform', resting);
+                flight!.classList.remove('in-flight');
+                return;
+            }
+            const distance = length * (1 - Math.cos(Math.PI * t)) / 2;
+            const point = route!.getPointAtLength(distance);
+            const next = route!.getPointAtLength((distance + 1) % length);
+            const angle = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI;
+            plane!.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')');
+            requestAnimationFrame(fly);
+        }
+        requestAnimationFrame(fly);
+    });
+}

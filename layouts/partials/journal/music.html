@@ -10,6 +10,7 @@
     {{ end }}
     <div class="journal-music-track">
         <div class="journal-music-meta">
+            <canvas class="spectrum" width="96" height="44" aria-hidden="true"></canvas>
             <span class="journal-music-title">{{ .title }}</span>
             {{ with .artist }}<span class="journal-music-artist">{{ . }}</span>{{ end }}
         </div>

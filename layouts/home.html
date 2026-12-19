@@ -5,26 +5,40 @@
 <div class="field-home">
     <section class="cover-window" aria-labelledby="cover-title">
         <div class="hero-glow" aria-hidden="true"></div>
-        <span class="hero-watermark" aria-hidden="true">暮</span>
+        <div class="canopy" aria-hidden="true">
+            <canvas class="bough left far" width="800" height="640"></canvas>
+            <canvas class="bough left" width="800" height="640"></canvas>
+            <canvas class="bough right far" width="800" height="640"></canvas>
+            <canvas class="bough right" width="800" height="640"></canvas>
+        </div>
+        <svg class="flight" viewBox="0 0 260 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M5 142C84 166 141 73 97 77S83 167 209 50" stroke-dasharray="4 6" stroke-width="1.6"/>
+            <g stroke-linejoin="round" stroke-width="1.6">
+                <path d="M192 34L248 10 222 65 214 44Z" fill="var(--card-background)"/>
+                <path d="M214 44L248 10 205 40 207 55Z" fill="var(--journal-peach)"/>
+                <path d="M207 55L216 50"/>
+            </g>
+        </svg>
         <div class="cover-copy">
             <div class="cover-topline">
                 <p class="cover-kicker"><span class="scene-live" aria-hidden="true"></span> TWILIGHT GALLERY · 个人志</p>
                 <span class="cover-edition">VOL. 02 — {{ now.Format "2006" }}</span>
             </div>
-            <a class="cover-identity" href="{{ "p/welcome/" | relURL }}" aria-label="认识 {{ .Site.Params.displayname }}">
+            <a class="cover-identity" aria-haspopup="dialog" href="{{ "p/welcome/" | relURL }}" aria-label="认识 {{ .Site.Params.displayname }}">
                 <span class="signature-avatar"><img src="{{ $cardAvatar.RelPermalink }}" width="80" height="80" alt="{{ .Site.Params.displayname }}的头像"></span>
-                <div class="signature-text"><p class="signature-name">{{ .Site.Params.displayname }}<span class="name-period">.</span></p><p>一个慢慢生长的个人博客 · {{ len $posts }} 篇记录</p></div>
+                <div class="signature-text"><p class="signature-name">{{ .Site.Params.displayname }}<span class="name-period">.</span></p><p>写代码，也听歌</p></div>
                 <span class="signature-about" aria-hidden="true">{{ partial "helper/icon" "user" }}</span>
             </a>
             <h1 id="cover-title"><span>把日常，</span><span>写成自己的<em>风景。</em></span></h1>
-            <p class="cover-description">记下所学，也留下那些不想忘记的瞬间。<br>在匆忙的世界里，保留一点认真感受的时间。</p>
+            <p class="cover-description">这里收藏我的开发笔记、音乐和日常。<br>偶尔，也把喜欢的东西做成软件。</p>
             <div class="hero-actions">
                 <a class="scene-read" href="#writing"><span>开始阅读</span><span class="scene-read-arrow" aria-hidden="true">↗</span></a>
+                <a class="works-link" href="{{ "projects/" | relURL }}">我的作品 <span aria-hidden="true">↗</span></a>
             </div>
             <div class="cover-journal-strip">
                 <div class="journal-status">
                     <span class="journal-stamp" aria-hidden="true">✳</span>
-                    {{ with index $posts 0 }}<span>最近更新 · {{ .Date.Format "2006.01.02" }}</span>{{ end }}
+                    {{ with index $posts.ByDate.Reverse 0 }}<span>最近更新 · {{ .Date.Format "2006.01.02" }}</span>{{ end }}
                     <i></i>
                     <span>{{ len $posts }} 篇记录</span>
                 </div>
@@ -39,16 +53,16 @@
                     <img class="cover-landscape" src="{{ $sky.RelPermalink }}" width="{{ $sky.Width }}" height="{{ $sky.Height }}" alt="粉色晚霞、路灯与远处的身影">
                     <div class="cover-shade" aria-hidden="true"></div>
                     <div class="scene-halo" aria-hidden="true"></div>
+                    {{ partial "journal/sky.html" . }}
                     <div class="scene-grain" aria-hidden="true"></div>
-                    <span class="cover-caption">SUNSET № 01</span>
+                    <span class="cover-caption"><span class="day-label"><span class="dusk-only">SUNSET № 01</span><span class="morning-only">DAYLIGHT № 01</span></span><span class="night-label">MOONLIGHT № 02</span></span>
                 </div>
-                <figcaption class="art-caption"><span>日落之后，灵感继续。</span><span>18:47 · 晴</span></figcaption>
+                <figcaption class="art-caption">
+                    <span><span class="dusk-only">日落之后，灵感继续。</span><span class="morning-only">晨光落下，新的一页。</span></span>
+                    <time class="photo-clock" hidden><strong></strong><span></span></time>
+                </figcaption>
             </figure>
             <span class="art-side" aria-hidden="true">把值得留下的，慢慢写下来</span>
-            <div class="scene-controls">
-
-                <button class="motion-toggle" type="button" aria-pressed="false"><span class="motion-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="motion-label">暂停动效</span></button>
-            </div>
         </div>
     </section>
 
@@ -67,20 +81,23 @@
         <div class="field-grid">
             <div class="field-feed">
                 <nav class="field-topics" aria-label="文章主题"><span aria-current="page">全部记录</span>{{ range .Site.Taxonomies.categories }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a>{{ end }}</nav>
-                {{ range first 1 $posts }}
-                <article class="notebook-entry">
-                    <div class="notebook-margin" aria-hidden="true"><span>{{ .Date.Format "01" }}月</span><strong>{{ .Date.Format "02" }}</strong><i></i><small>{{ .Date.Format "2006" }}</small></div>
-                    <div class="notebook-body">
-                        <div class="entry-eyebrow"><span>{{ if .Params.pinned }}置顶 · 第一篇{{ else }}最新一页{{ end }}</span>{{ range first 1 (.GetTerms "categories") }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
-                        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                        <p class="entry-deck">{{ .Description | default (.Summary | plainify | truncate 80) }}</p>
-                        <p class="entry-excerpt">{{ .Plain | truncate 110 }}</p>
-                        <div class="notebook-bottom"><div><span>{{ .ReadingTime }} 分钟阅读</span>{{ range first 2 (.GetTerms "tags") }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}</div><a href="{{ .RelPermalink }}" class="read-button"><span>阅读全文</span><span aria-hidden="true">↗</span></a></div>
-                    </div>
-                    <span class="page-fold" aria-hidden="true"></span>
-                </article>
-                {{ end }}
-                {{ range after 1 (first 6 $posts) }}<article class="field-entry-row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><div class="entry-row-main"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div><div class="entry-row-meta">{{ range first 1 (.GetTerms "categories") }}<span class="entry-row-cat">{{ .Title }}</span>{{ end }}<span>{{ .ReadingTime }} 分钟</span></div></article>{{ end }}
+                {{ $latest := first 1 $posts.ByDate.Reverse }}
+                <div class="journal-list">
+                    {{ range $i, $post := first 6 (union $latest $posts) }}
+                    <article class="field-entry-row">
+                        <div class="entry-row-main">
+                            <div class="entry-row-meta">
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+                                {{ if .Params.pinned }}<span class="entry-row-cat">置顶</span>{{ else if eq $i 0 }}<span class="entry-row-cat">最新发布</span>{{ end }}
+                                {{ range first 1 (.GetTerms "categories") }}<span>{{ .Title }}</span>{{ end }}<span>{{ .ReadingTime }} 分钟阅读</span>
+                            </div>
+                            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                            <p>{{ .Description | default (.Summary | plainify | truncate 70) }}</p>
+                            <span class="print-more" aria-hidden="true">↗</span>
+                        </div>
+                    </article>
+                    {{ end }}
+                </div>
                 <div class="desk-note"><span class="desk-note-icon" aria-hidden="true">✳</span><div><strong>把想法留在这里</strong><p>技术笔记、生活发现，以及值得回看的每一次尝试。</p></div></div>
             </div>
             <aside class="field-index" aria-label="博客索引">
@@ -89,8 +106,7 @@
                     <div class="small-card-heading"><h3>精选作品</h3><span>FEATURED</span></div>
                     <a class="index-link" href="{{ .RelPermalink }}">
                         {{ with .Resources.GetMatch "whale.webp" }}<img class="index-icon" src="{{ .RelPermalink }}" width="38" height="38" alt="">{{ end }}
-                        <span><strong>Little Whale Player</strong><small>功能预览与 Windows 下载</small></span>
-                        <span class="index-tail" aria-hidden="true">↗</span>
+                        <span><strong>Little Whale Player</strong><small>本地与在线音乐一站播放</small></span>
                     </a>
                 </section>
                 {{ end }}

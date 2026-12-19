@@ -18,7 +18,24 @@
     {{ block "head" . }}{{ end }}
 </head>
 <body class="journal-site {{ if .IsHome }}journal-home{{ else }}journal-inner{{ end }} {{ block `body-class` . }}{{ end }}">
+    <script>
+        (() => {
+            const hour = new Date().getHours();
+            const period = hour < 6 || hour >= 19 ? "night" : hour < 16 ? "morning" : "dusk";
+            document.documentElement.dataset.period = period;
+            try {
+                if (Number(localStorage.getItem("journal-manual-until")) <= Date.now())
+                    localStorage.setItem("StackColorScheme", period === "night" ? "dark" : "light");
+            } catch {}
+        })();
+    </script>
     {{ partial "head/colorScheme" . }}
+    {{ if .IsHome }}{{ partial "journal/opening.html" . }}{{ end }}
+    <div class="reading-line" aria-hidden="true"></div>
+    <div class="maple-trail" aria-hidden="true"></div>
+    <button class="fly-home" aria-label="返回顶部" hidden>
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 13L29 3 19 29 14 18Z"/><path d="M14 18L29 3 10 16 10 23Z" fill="var(--journal-peach)"/></svg>
+    </button>
     <a class="skip-link" href="#main-content">跳到正文</a>
     {{ partial "journal/header.html" . }}
     <div class="journal-page-surface">

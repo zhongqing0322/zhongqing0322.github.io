@@ -1,14 +1,26 @@
 {{ define "body-class" }}template-archives{{ end }}
 {{ define "main" }}
-<header class="page-intro"><p class="eyebrow">PROJECTS</p><h1>作品</h1><p>从一个想法开始，再一点点把它做出来。</p></header>
-<section class="journal-archive-year" aria-labelledby="all-projects">
-  <div class="archive-year-heading"><h2 id="all-projects">我的项目</h2></div>
-  {{ range .RegularPages }}
-  <article class="entry-row">
-    {{ with .Resources.GetMatch "whale.webp" }}<img src="{{ .RelPermalink }}" width="36" height="36" alt="">{{ end }}
-    <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></div>
-    {{ with .Params.version }}<span>v{{ . }}</span>{{ end }}
-  </article>
-  {{ end }}
+<header class="page-intro">
+    <p class="eyebrow">PROJECTS / 作品集</p>
+    <h1>我的作品</h1>
+    <p>从一个想法开始，再一点点把它做出来。</p>
+</header>
+<section class="project-list" aria-label="作品列表">
+    {{ range .RegularPages }}
+    <article class="project-row">
+        {{ with .Resources.GetMatch "whale.webp" }}
+        <img src="{{ .RelPermalink }}" width="52" height="52" alt="">
+        {{ end }}
+        <div class="project-info">
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.version }} <small>v{{ . }}</small>{{ end }}</h2>
+            <p>{{ .Description }}</p>
+            {{ with .Params.stack }}<small>{{ delimit . " · " }}</small>{{ end }}
+        </div>
+        <div class="project-links">
+            <a href="{{ .RelPermalink }}">查看作品 <span aria-hidden="true">↗</span></a>
+            {{ with .Params.installer }}<a href="{{ . }}">下载 Windows 版 <span aria-hidden="true">↓</span></a>{{ end }}
+        </div>
+    </article>
+    {{ end }}
 </section>
 {{ end }}

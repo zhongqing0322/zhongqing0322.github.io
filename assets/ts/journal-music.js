@@ -123,3 +123,59 @@
     sync();
     if (!stopped && root.dataset.autoplay === 'true') start(true);
 })();
+
+// Analyse only after the audio context is running, so autoplay stays audible.
+(() => {
+    const canvas = document.querySelector('.spectrum');
+    const audio = document.querySelector('[data-music-audio]');
+    if (!canvas || !audio || !window.AudioContext) return;
+    const ink = canvas.getContext('2d');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let context, analyser, bins, frame, last = 0;
+    function draw(time) {
+        frame = 0;
+        if (audio.paused || document.hidden || !analyser || reduce.matches ||
+            document.documentElement.dataset.motion === 'paused') {
+            ink.clearRect(0,0,96,44);
+            return;
+        }
+        if (time - last > 38) {
+            last = time;
+            analyser.getByteFrequencyData(bins);
+            ink.clearRect(0,0,96,44);
+            ink.fillStyle = '#dc8493';
+            for (let i = 0; i < 12; i++) {
+                const value = bins[Math.round(Math.pow(1.52,i))];
+                const height = 3 + 40 * value / 255;
+                ink.fillRect(8*i, (44-height)/2, 5, height);
+            }
+        }
+        frame = requestAnimationFrame(draw);
+    }
+    async function start() {
+        if (audio.paused || document.hidden || reduce.matches || document.documentElement.dataset.motion === 'paused') return;
+        try {
+            context ||= new AudioContext();
+            if (context.state !== 'running') {
+                if (!navigator.userActivation?.isActive) return;
+                await context.resume();
+            }
+            if (!analyser) {
+                const node = context.createAnalyser();
+                node.fftSize = 512;
+                node.smoothingTimeConstant = .76;
+                bins = new Uint8Array(node.frequencyBinCount);
+                node.connect(context.destination);
+                context.createMediaElementSource(audio).connect(node);
+                analyser = node;
+            }
+            if (!frame) frame = requestAnimationFrame(draw);
+        } catch { /* Native playback remains available without a visualizer. */ }
+    }
+    audio.addEventListener('playing', start);
+    document.addEventListener('visibilitychange', start);
+    document.addEventListener('click', start);
+    window.addEventListener('journal:motion', start);
+    reduce.addEventListener('change', start);
+    window.addEventListener('pageshow', start);
+})();

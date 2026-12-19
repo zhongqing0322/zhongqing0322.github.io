@@ -2,6 +2,13 @@
 const scene = document.getElementById('sakura-scene');
 if (!scene) return;
 let stop;
+let gust = null;
+scene.addEventListener('pointermove', e => {
+    if (!canAnimate() || e.pointerType === 'touch') return;
+    const box = scene.getBoundingClientRect();
+    gust = { x: e.clientX - box.left, y: e.clientY - box.top, time: performance.now() };
+});
+scene.addEventListener('pointerleave', () => { gust = null; });
 let lastTime = 0;
 let sceneVisible = true;
 const canAnimate = () => !reducedMotion.matches && document.documentElement.dataset.motion !== 'paused' && !document.hidden && sceneVisible;
@@ -32,6 +39,14 @@ Sakura.prototype.update = function (delta) {
 	this.x = this.fn.x(this.x, this.y, delta);
 	this.y = this.fn.y(this.y, this.y, delta);
 	this.r = this.fn.r(this.r, delta);
+    if (gust) {
+        const dx = this.x - gust.x, dy = this.y - gust.y;
+        const strength = Math.max(0, 1 - Math.hypot(dx, dy) / 115) *
+            Math.max(0, 1 - (performance.now() - gust.time) / 650);
+        this.x += (dx - dy * .55) * strength * delta * 6;
+        this.y += (dy + dx * .55) * strength * delta * 5;
+        this.r += strength * delta * 5;
+    }
 	if (this.x > scene.clientWidth || this.x < 0 || this.y > scene.clientHeight || this.y < 0) {
 		if (Math.random() > 0.4) {
 			this.x = getRandom('x');

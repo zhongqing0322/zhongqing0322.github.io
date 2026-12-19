@@ -1,4 +1,20 @@
 <footer class="journal-footer">
+    <div class="canopy" aria-hidden="true">
+        <canvas class="bough left" width="800" height="640"></canvas>
+        <canvas class="bough right" width="800" height="640"></canvas>
+    </div>
+    <button type="button" class="footer-flight" aria-label="放飞纸飞机" title="点一下，放飞纸飞机">
+        <svg viewBox="0 0 288 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path class="flight-path" stroke-dasharray="3 5" d="M144 36 C193 0 274 6 271 34 S191 70 144 36 S24 0 17 34 S91 69 144 36"/>
+            <g class="footer-plane" transform="translate(144 36) rotate(-36)">
+                <path d="M-14 -11 L17 0 -14 11 -9 0 Z" fill="var(--card-background)" stroke-width="1.6"/>
+                <path d="M-9 0 L17 0 -11 4 -15 6 Z" fill="var(--journal-peach)" stroke-width="1.2"/>
+            </g>
+        </svg>
+    </button>
+    {{ with index (where .Site.RegularPages "Section" "post").ByDate 0 }}
+    <small class="journal-age" data-since="{{ .Date.Unix }}">始于 {{ .Date.Format "2006.01.02" }}</small>
+    {{ end }}
     <p class="journal-footer-motto">把值得留下的，慢慢写下来。</p>
     <nav class="journal-footer-links" aria-label="页脚链接">
         <a href="https://github.com/zhongqing0322" target="_blank" rel="noopener">GitHub</a>

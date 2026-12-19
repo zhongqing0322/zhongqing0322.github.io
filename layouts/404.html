@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="lost">
+    <div class="star-field" aria-hidden="true"></div><i class="meteor" aria-hidden="true"></i>
+    <strong>404</strong>
+    <svg viewBox="0 0 300 150" aria-hidden="true">
+        <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#8bdbed"/><stop offset="1" stop-color="#6479cd"/></linearGradient></defs>
+        <path fill="url(#ocean)" d="M31 89C32 26 115 22 151 63C195 113 222 90 226 62Q196 56 194 28Q220 25 236 44Q252 22 277 27Q271 58 244 64C231 145 32 160 31 89"/>
+        <path fill="#fff2db" d="M32 95Q96 140 205 99C162 135 44 147 32 95"/>
+        <path fill="#617aca" d="M110 91Q138 93 156 113Q126 122 110 91"/>
+        <circle cx="69" cy="83" r="5" fill="#182649"/><circle cx="67" cy="81" r="1.7" fill="white"/>
+        <ellipse cx="81" cy="93" rx="8" ry="4" fill="#ffbbc5"/>
+        <path stroke="#afe7ff" stroke-width="4" fill="none" stroke-linecap="round" d="M97 29Q91 6 74 15M101 28Q113 4 126 12"/>
+    </svg>
+    <h1>小鲸鱼游出了星图</h1><p>这页可能搬家了，或是地址写错了。</p>
+    <a href="{{ .Site.Home.RelPermalink }}">一起回首页　↗</a>
+</section>
+{{ end }}

@@ -1,0 +1,9 @@
+<div class="weather" aria-hidden="true">
+    <svg viewBox="0 0 400 440" class="flock" fill="currentColor">
+        {{ range $i,$v := slice "translate(0 0)" "translate(28 -13) scale(.73)" "translate(48 7) scale(.56)" }}
+        <g transform="{{ $v }}"><path d="M0 0 Q5 -2 9 4 Q13 -3 20 -3 Q12 0 9 7 Q5 1 0 0"/></g>
+        {{ end }}
+    </svg>
+    <i class="lamp"></i>
+</div>
+<div class="night-sky" aria-hidden="true"><i></i><b class="meteor"></b></div>
