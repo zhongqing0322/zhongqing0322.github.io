@@ -15,7 +15,7 @@ const classes = ["local","netease","qq","bilibili"];
 const captions=[
     ["播放与歌词","播放进度前进，歌词逐句高亮。"],
     ["本地曲库","从左侧打开「沿海手记」，切换到歌单歌曲。"],
-    ["B 站收藏夹","展开 B 站收藏夹，以同一套歌曲列表浏览和播放。"],
+    ["bilibili 收藏夹","展开 bilibili 收藏夹，以同一套歌曲列表浏览和播放。"],
     ["听歌统计","选中 QQ 音乐，时长、来源和图柱同步更新。"]
 ];
 const cursorPaths=[
@@ -57,7 +57,7 @@ function applyLibrary(opened){
     byId("side-local").classList.toggle("selected",!opened);
     byId("side-playlist").classList.toggle("selected",opened===true);
     byId("side-bilibili").classList.toggle("selected",bili);
-    byId("library-source").textContent=bili?"B 站收藏夹":"本地";
+    byId("library-source").textContent=bili?"bilibili 收藏夹":"本地";
     byId("library-title").textContent=bili?"海边音乐会":opened?"沿海手记":"本地音乐";
     byId("library-subtitle").textContent=opened?"4 首歌曲":"7 首歌曲";
     byId("library-summary").textContent=opened?"共 4 首 · 16 分钟":"共 7 首 · 29 分钟";
@@ -70,7 +70,7 @@ function applyLibrary(opened){
         row.children[0].textContent=index+1;
         row.children[1].src=cover;
         row.querySelector("b").textContent=name;
-        if(bili)row.querySelector("small").textContent="B 站 · Little Whale Studio";
+        if(bili)row.querySelector("small").textContent="Little Whale Studio";
         row.children[3].textContent=album;
         row.children[4].textContent=length;
         return row;
