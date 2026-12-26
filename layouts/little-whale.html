@@ -11,7 +11,8 @@
 
 {{ define "main" }}
 {{ $logo := .Resources.GetMatch "whale.webp" }}
-{{ $article := site.GetPage "/post/whale-3-1" }}
+{{ $article := site.GetPage "/post/whale-4-0" }}
+{{ $v31 := site.GetPage "/post/whale-3-1" }}
 {{ $previousArticle := site.GetPage "/post/little-whale-player-3" }}
 {{ $originalArticle := site.GetPage "/post/little-whale-player" }}
 {{ $cover1 := .Resources.GetMatch "demo-cover-1.webp" }}
@@ -102,17 +103,18 @@
     <div class="demo-progress" aria-hidden="true"><span id="demo-progress"></span></div>
     <figcaption><strong id="caption-title">播放与歌词</strong><span id="caption-text">播放进度前进，歌词同步高亮。</span></figcaption>
   </figure>
-  <p class="preview-note">Whale 界面示意，演示使用示例资料。</p>
+  <p class="preview-note">经典界面示意，演示使用示例资料。{{ with $article }}<a href="{{ .RelPermalink }}">查看 4.0 封面墙和播放页 ↗</a>{{ end }}</p>
 </section>
 <section class="release-features" aria-labelledby="release-features-title">
-<h2 id="release-features-title">3.1 更新</h2>
-<p><strong>歌单更快打开。</strong>网易云、QQ 音乐和 bilibili 统一缓存优先、渐进加载和后台更新，刷新失败时保留已有内容。</p>
-<p><strong>bilibili 收藏可以同步添加。</strong>新建收藏夹、单条或批量添加稿件。侧栏支持统一隐藏与恢复，客户端不提供删除云端收藏的操作。</p>
-<p><strong>升级沿用已有资料。</strong>覆盖安装保留歌曲、歌单与听歌统计，沿用原安装位置并重建启动快捷方式；资料切换前展示两套资料的信息和影响，允许取消。</p>
+<h2 id="release-features-title">4.0 更新</h2>
+<p><strong>翻封面，找下一首。</strong>拖动海报墙，点开一张封面查看歌曲，播放或加入队列。切回经典列表时，音乐继续播放。</p>
+<p><strong>自己搭配播放页。</strong>九种歌词样式、六类背景，支持封面取色、自定义图片和影厅场景。</p>
+<p><strong>按平台搜索。</strong>网易云音乐、QQ 音乐和 bilibili 分开展示结果。登录 bilibili 后可同步观看历史和进度。</p>
+<p>升级前请从托盘退出 Whale，沿用原安装位置即可保留曲库和听歌统计。</p>
 </section>
 <footer class="product-foot">
 <p>基于 <a href="https://github.com/nya-owo/cloudy">Cloudy</a> 开发 · AGPL-3.0</p>
-<nav aria-label="项目资料"><a href="{{ .Params.archive }}">下载 ZIP</a><a href="{{ .Params.release }}">发布记录 ↗</a>{{ with $article }}<a href="{{ .RelPermalink }}">3.1 发布文章 ↗</a>{{ end }}{{ with $previousArticle }}<a href="{{ .RelPermalink }}">3.0 发布文章 ↗</a>{{ end }}{{ with $originalArticle }}<a href="{{ .RelPermalink }}">2.0.15 发布文章 ↗</a>{{ end }}</nav>
+<nav aria-label="项目资料"><a href="{{ .Params.archive }}">下载 ZIP</a><a href="{{ .Params.release }}">发布记录 ↗</a>{{ with $article }}<a href="{{ .RelPermalink }}">4.0 图文介绍 ↗</a>{{ end }}{{ with $v31 }}<a href="{{ .RelPermalink }}">3.1 发布文章 ↗</a>{{ end }}{{ with $previousArticle }}<a href="{{ .RelPermalink }}">3.0 发布文章 ↗</a>{{ end }}{{ with $originalArticle }}<a href="{{ .RelPermalink }}">2.0.15 发布文章 ↗</a>{{ end }}</nav>
 </footer>
 <p class="download-note">安装程序未做 Windows 数字签名。ZIP 内附许可证和第三方声明。</p>
 </article>
